@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2b">
+  <meta name="description" content="بوابة إلكترونية لتقديم طلبات حجز المأذون الشرعي أحمد خضير.">
+  <title>أحمد خضير | بوابة حجز المأذون الشرعي</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b1422;
+      --bg-soft: #111f31;
+      --panel: rgba(20, 35, 53, .78);
+      --panel-strong: #17283d;
+      --line: rgba(207, 225, 242, .12);
+      --text: #f4f7fb;
+      --muted: #a8b7c9;
+      --cyan: #7ddde5;
+      --cyan-deep: #3bb8c5;
+      --gold: #d9bd83;
+      --success: #8bd6b2;
+      --danger: #ff9c9c;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Alexandria", Tahoma, sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(72, 160, 177, .16), transparent 34%),
+        radial-gradient(ellipse at 88% 22%, rgba(217, 189, 131, .10), transparent 30%),
+        linear-gradient(145deg, #091321 0%, #101d2d 48%, #0c1726 100%);
+      line-height: 1.8;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .page-shell { width: min(1160px, calc(100% - 36px)); margin: auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; padding: 24px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-mark {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border-radius: 16px; color: #0c1a29; font-weight: 800; font-size: 21px;
+      background: linear-gradient(145deg, #b8edf0, #6cc8d0 58%, #d9bd83);
+      box-shadow: 0 8px 26px rgba(91, 196, 207, .2);
+    }
+    .brand-name { font-size: 15px; font-weight: 700; }
+    .brand-caption { color: var(--muted); font-size: 11px; margin-top: -3px; }
+    .top-status {
+      display: flex; align-items: center; gap: 9px; color: var(--muted);
+      border: 1px solid var(--line); background: rgba(255,255,255,.035);
+      border-radius: 99px; padding: 8px 14px; font-size: 11px;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 12px rgba(139,214,178,.7); }
+
+    .hero {
+      position: relative; overflow: hidden; display: grid;
+      grid-template-columns: 1.35fr .65fr; gap: 28px; align-items: center;
+      padding: clamp(28px, 5vw, 58px); margin: 24px 0 28px;
+      border: 1px solid rgba(190, 224, 235, .16); border-radius: 30px;
+      background: linear-gradient(115deg, rgba(29, 54, 76, .88), rgba(18, 34, 52, .84));
+      box-shadow: var(--shadow);
+    }
+    .hero::before {
+      content: ""; position: absolute; width: 330px; height: 330px; left: -140px; top: -190px;
+      border-radius: 50%; border: 1px solid rgba(125,221,229,.18);
+      box-shadow: 0 0 0 35px rgba(125,221,229,.025), 0 0 0 75px rgba(125,221,229,.02);
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--cyan); font-size: 12px; font-weight: 600; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--gold); }
+    h1 { font-size: clamp(27px, 4.3vw, 48px); line-height: 1.45; margin: 13px 0 12px; letter-spacing: -.8px; }
+    h1 span { color: var(--cyan); }
+    .hero-copy { max-width: 620px; color: #bdc9d7; font-size: 14px; margin: 0; }
+    .hero-badge {
+      justify-self: center; width: min(210px, 100%); aspect-ratio: 1;
+      display: grid; place-items: center; text-align: center; border-radius: 50%;
+      border: 1px solid rgba(217,189,131,.35);
+      background: radial-gradient(circle, rgba(125,221,229,.13), rgba(13,28,44,.18) 68%);
+      box-shadow: inset 0 0 40px rgba(125,221,229,.07), 0 0 50px rgba(0,0,0,.15);
+    }
+    .badge-inner { width: 78%; height: 78%; border: 1px solid rgba(125,221,229,.2); border-radius: 50%; display: grid; place-content: center; }
+    .badge-symbol { font-size: 45px; color: var(--gold); line-height: 1.2; }
+    .badge-label { font-size: 11px; color: #c7d4df; margin-top: 8px; }
+
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin: 36px 2px 17px; }
+    .section-heading h2 { font-size: 21px; margin: 0; }
+    .section-heading p { color: var(--muted); font-size: 11px; margin: 3px 0 0; }
+    .required-note { color: var(--muted); font-size: 11px; }
+    .required-note b { color: var(--gold); }
+
+    .booking-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
+    .form-card, .info-card {
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--panel); box-shadow: var(--shadow); backdrop-filter: blur(16px);
+    }
+    .form-card { padding: clamp(20px, 3vw, 32px); }
+    .form-section + .form-section { border-top: 1px solid var(--line); margin-top: 27px; padding-top: 25px; }
+    .form-section-title { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 14px; }
+    .step-number {
+      width: 27px; height: 27px; display: grid; place-items: center; border-radius: 9px;
+      color: var(--cyan); background: rgba(125,221,229,.1); font-size: 11px; font-weight: 700;
+    }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; color: #d9e2ec; font-size: 11px; margin-bottom: 7px; font-weight: 500; }
+    .required { color: var(--gold); }
+    input, select, textarea {
+      width: 100%; color: var(--text); outline: none; border: 1px solid rgba(197,216,232,.15);
+      background: rgba(6, 17, 29, .52); border-radius: 12px; padding: 12px 13px;
+      font-size: 12px; transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    input::placeholder, textarea::placeholder { color: #73869b; }
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(125,221,229,.7); box-shadow: 0 0 0 3px rgba(125,221,229,.09);
+      background: rgba(6,17,29,.75);
+    }
+    select { color-scheme: dark; }
+    textarea { min-height: 105px; resize: vertical; }
+    .field-hint { color: #8294a8; font-size: 10px; margin-top: 5px; }
+    .consent {
+      display: flex; gap: 10px; align-items: flex-start; margin: 21px 0 17px;
+      color: var(--muted); font-size: 10px;
+    }
+    .consent input { width: 16px; height: 16px; margin: 3px 0 0; accent-color: var(--cyan-deep); flex: 0 0 auto; }
+    .submit-btn {
+      width: 100%; border: 0; border-radius: 13px; padding: 14px 18px;
+      color: #09202a; font-size: 13px; font-weight: 800;
+      background: linear-gradient(105deg, #9be5e8, #69cbd3 58%, #d9bd83);
+      box-shadow: 0 10px 28px rgba(91,196,207,.17); transition: transform .2s, filter .2s;
+    }
+    .submit-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .submit-btn:disabled { opacity: .6; cursor: wait; transform: none; }
+    .form-message { display: none; padding: 12px 14px; margin-top: 14px; border-radius: 11px; font-size: 11px; }
+    .form-message.show { display: block; }
+    .form-message.success { color: #baf0d4; background: rgba(68,157,116,.13); border: 1px solid rgba(139,214,178,.25); }
+    .form-message.error { color: #ffc0c0; background: rgba(180,75,75,.12); border: 1px solid rgba(255,156,156,.22); }
+
+    .side-column { display: grid; gap: 15px; }
+    .info-card { padding: 21px; }
+    .info-card h3 { font-size: 13px; margin: 0 0 13px; }
+    .info-list { display: grid; gap: 13px; }
+    .info-item { display: flex; gap: 11px; align-items: flex-start; }
+    .info-icon { flex: 0 0 31px; width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px; color: var(--cyan); background: rgba(125,221,229,.09); font-size: 13px; }
+    .info-item strong { display: block; font-size: 10px; color: #e6edf4; }
+    .info-item span { display: block; color: var(--muted); font-size: 10px; }
+    .note-card { background: linear-gradient(145deg, rgba(217,189,131,.11), rgba(20,35,53,.75)); }
+    .note-card p { color: #b8c4d1; font-size: 10px; margin: 0; }
+    .footer { text-align: center; color: #718398; font-size: 10px; padding: 32px 0 24px; }
+    .footer strong { color: #c4d0dc; font-weight: 600; }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr .35fr; }
+      .hero-badge { width: 145px; }
+      .booking-layout { grid-template-columns: 1fr; }
+      .side-column { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 600px) {
+      .page-shell { width: min(100% - 24px, 520px); }
+      .topbar { padding: 17px 0; }
+      .top-status { font-size: 9px; padding: 7px 10px; }
+      .hero { grid-template-columns: 1fr; padding: 27px 22px; margin-top: 12px; }
+      .hero-badge { display: none; }
+      .hero-copy { font-size: 12px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .fields { grid-template-columns: 1fr; gap: 13px; }
+      .field.full { grid-column: auto; }
+      .side-column { grid-template-columns: 1fr; }
+      .form-card { padding: 19px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="الصفحة الرئيسية">
+        <div class="brand-mark">أخ</div>
+        <div>
+          <div class="brand-name">أحمد خضير</div>
+          <div class="brand-caption">بوابة الخدمات الإلكترونية</div>
+        </div>
+      </a>
+      <div class="top-status"><span class="status-dot"></span> استقبال طلبات الحجز</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">خدمات المأذون الشرعي</div>
+          <h1>خطوتك الأولى نحو<br><span>بداية مباركة</span></h1>
+          <p class="hero-copy">من خلال بوابتنا الإلكترونية يمكنك إرسال طلب حجز ومتابعة التواصل مع مكتب المأذون الشرعي أحمد خضير، بسهولة ووضوح.</p>
+        </div>
+        <div class="hero-badge" aria-hidden="true">
+          <div class="badge-inner">
+            <div class="badge-symbol">✧</div>
+            <div class="badge-label">ثقة · وضوح · خصوصية</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <div>
+          <h2>طلب حجز موعد</h2>
+          <p>املأ البيانات الأساسية وسيتواصل معك المكتب لتأكيد التفاصيل.</p>
+        </div>
+        <div class="required-note"><b>*</b> بيانات مطلوبة</div>
+      </div>
+
+      <section class="booking-layout">
+        <form class="form-card" id="bookingForm">
+          <div class="form-section">
+            <h3 class="form-section-title"><span class="step-number">01</span> بيانات الطرفين</h3>
+            <div class="fields">
+              <div class="field">
+                <label for="husbandName">اسم الزوج رباعيًا <span class="required">*</span></label>
+                <input id="husbandName" name="husband_full_name" type="text" minlength="5" maxlength="200" autocomplete="name" placeholder="الاسم كما هو في المستندات" required>
+              </div>
+              <div class="field">
+                <label for="wifeName">اسم الزوجة رباعيًا <span class="required">*</span></label>
+                <input id="wifeName" name="wife_full_name" type="text" minlength="5" maxlength="200" placeholder="الاسم كما هو في المستندات" required>
+              </div>
+              <div class="field">
+                <label for="husbandPhone">رقم هاتف للتواصل</label>
+                <input id="husbandPhone" name="husband_phone" type="tel" inputmode="tel" maxlength="25" placeholder="رقم الهاتف">
+              </div>
+              <div class="field">
+                <label for="wifePhone">رقم هاتف بديل (اختياري)</label>
+                <input id="wifePhone" name="wife_phone" type="tel" inputmode="tel" maxlength="25" placeholder="رقم هاتف آخر">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title"><span class="step-number">02</span> تفاصيل الموعد</h3>
+            <div class="fields">
+              <div class="field">
+                <label for="requestedDate">التاريخ المقترح <span class="required">*</span></label>
+                <input id="requestedDate" name="requested_date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="requestedTime">الوقت المقترح <span class="required">*</span></label>
+                <input id="requestedTime" name="requested_time" type="time" required>
+              </div>
+              <div class="field">
+                <label for="marriageType">نوع الطلب</label>
+                <select id="marriageType" name="marriage_type">
+                  <option value="">اختر نوع الطلب</option>
+                  <option value="عقد زواج">عقد زواج</option>
+                  <option value="استفسار قبل الحجز">استفسار قبل الحجز</option>
+                  <option value="خدمة أخرى">خدمة أخرى</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="location">مكان إجراء العقد</label>
+                <input id="location" name="marriage_location" type="text" maxlength="250" placeholder="القرية أو المنطقة">
+              </div>
+              <div class="field full">
+                <label for="notes">ملاحظات إضافية</label>
+                <textarea id="notes" name="notes" maxlength="2000" placeholder="اكتب أي تفاصيل تساعد المكتب في مراجعة طلبك (بدون بيانات أو مستندات حساسة)."></textarea>
+                <div class="field-hint">يرجى عدم إدخال أرقام الهوية أو بيانات المستندات في هذا النموذج.</div>
+              </div>
+            </div>
+          </div>
+
+          <label class="consent" for="consent">
+            <input id="consent" type="checkbox" required>
+            <span>أقر بأن البيانات المدخلة صحيحة، وأوافق على استخدامها للتواصل بشأن هذا الطلب فقط.</span>
+          </label>
+
+          <button class="submit-btn" id="submitBtn" type="submit">إرسال طلب الحجز <span aria-hidden="true">←</span></button>
+          <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+        </form>
+
+        <aside class="side-column">
+          <div class="info-card">
+            <h3>كيف تتم الخدمة؟</h3>
+            <div class="info-list">
+              <div class="info-item">
+                <div class="info-icon">١</div>
+                <div><strong>إرسال الطلب</strong><span>أدخل البيانات الأساسية والموعد المقترح.</span></div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">٢</div>
+                <div><strong>مراجعة الطلب</strong><span>يقوم المكتب بمراجعة البيانات والتوفر.</span></div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">٣</div>
+                <div><strong>تأكيد التفاصيل</strong><span>يتم التواصل معك لتأكيد الموعد والإجراءات.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>نطاق الخدمة</h3>
+            <div class="info-item">
+              <div class="info-icon">⌖</div>
+              <div><strong>كوم شريك والنطاق المجاور</strong><span>يمكن كتابة مكان إجراء العقد ضمن تفاصيل الطلب.</span></div>
+            </div>
+          </div>
+
+          <div class="info-card note-card">
+            <h3>خصوصية بياناتك</h3>
+            <p>لا ترسل صور بطاقات أو أرقام هوية أو مستندات رسمية من خلال هذه الصفحة. أي مستندات لازمة يتم التعامل معها لاحقًا عبر قناة آمنة يحددها المكتب.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>أحمد خضير</strong> · بوابة الخدمات الإلكترونية<br>
+      © <span id="year"></span> جميع الحقوق محفوظة
+    </footer>
+  </div>
+
+  <!-- إعدادات Supabase العامة فقط. لا تضع هنا service_role أو أي Secret Key. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    /*
+      قبل النشر:
+      1) ضع Project URL الخاص بمشروعك في SUPABASE_URL.
+      2) ضع Publishable key فقط في SUPABASE_PUBLISHABLE_KEY.
+      3) لا تضع service_role أو secret key في هذا الملف مطلقًا.
+    */
+    const SUPABASE_URL = "PUT_YOUR_SUPABASE_PROJECT_URL_HERE";
+    const SUPABASE_PUBLISHABLE_KEY = "PUT_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+
+    const form = document.getElementById("bookingForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const messageBox = document.getElementById("formMessage");
+    const dateInput = document.getElementById("requestedDate");
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    dateInput.min = localToday;
+
+    function showMessage(text, type) {
+      messageBox.textContent = text;
+      messageBox.className = "form-message show " + type;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      messageBox.className = "form-message";
+
+      if (!form.reportValidity()) return;
+
+      if (
+        SUPABASE_URL.includes("PUT_YOUR_") ||
+        SUPABASE_PUBLISHABLE_KEY.includes("PUT_YOUR_")
+      ) {
+        showMessage("إعدادات الاتصال بقاعدة البيانات لم تُضف بعد. أكمل إعداد Supabase قبل تجربة إرسال الطلب.", "error");
+        return;
+      }
+
+      if (!window.supabase || !window.supabase.createClient) {
+        showMessage("تعذر تحميل مكتبة الاتصال. تحقق من اتصال الإنترنت ثم أعد المحاولة.", "error");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جارٍ إرسال الطلب...";
+
+      try {
+        const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        const { data: authData, error: authError } = await client.auth.signInAnonymously();
+        if (authError) throw authError;
+
+        const payload = {
+          husband_full_name: document.getElementById("husbandName").value.trim(),
+          wife_full_name: document.getElementById("wifeName").value.trim(),
+          husband_phone: document.getElementById("husbandPhone").value.trim() || null,
+          wife_phone: document.getElementById("wifePhone").value.trim() || null,
+          requested_date: dateInput.value,
+          requested_time: document.getElementById("requestedTime").value,
+          marriage_type: document.getElementById("marriageType").value || null,
+          marriage_location: document.getElementById("location").value.trim() || null,
+          notes: document.getElementById("notes").value.trim() || null
+        };
+
+        const { data, error } = await client.functions.invoke("create-booking", {
+          body: payload,
+          headers: {
+            Authorization: "Bearer " + authData.session.access_token
+          }
+        });
+
+        if (error) throw error;
+
+        showMessage(
+          "تم إرسال طلبك بنجاح. سيقوم المكتب بمراجعته والتواصل معك لتأكيد التفاصيل.",
+          "success"
+        );
+        form.reset();
+        dateInput.min = localToday;
+      } catch (error) {
+        console.error("Booking submission error:", error);
+        showMessage(
+          "لم نتمكن من إرسال الطلب حاليًا. تأكد من الاتصال بالإنترنت، وإذا استمرت المشكلة تواصل مع المكتب.",
+          "error"
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال طلب الحجز ←";
+      }
+    });
+  </script>
+</body>
+</html>
