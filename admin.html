@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>لوحة تحكم المأذون — أحمد خضير</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+          colors: {
+            navy: { 950: '#0b1220', 900: '#0f172a', 800: '#162238', 700: '#1e2f4d' },
+            accent: { cyan: '#00d8f6', gold: '#f5b942' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(0, 216, 246, 0.14), transparent 36%),
+        radial-gradient(circle at 15% 85%, rgba(245, 185, 66, 0.12), transparent 40%),
+        linear-gradient(155deg, #070c16 0%, #0b1220 55%, #111d32 100%);
+      min-height: 100vh;
+      color: #f1f5f9;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .glass-strong {
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 216, 246, 0.22);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accent-cyan selection:text-navy-950">
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- شاشة تسجيل الدخول -->
+  <section id="login-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden glass-strong">
+      <div class="lg:col-span-5 p-6 sm:p-8 bg-gradient-to-b from-navy-800/80 to-navy-950/90 border-b lg:border-b-0 lg:border-l border-white/10 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent-gold to-amber-500 flex items-center justify-center text-navy-950 shadow-lg">
+            <i class="fa-solid fa-scale-balanced text-2xl"></i>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-cyan/10 border border-accent-cyan/30 text-accent-cyan text-[11px] font-bold">
+              <i class="fa-solid fa-shield-check"></i>
+              Supabase Auth + Realtime
+            </span>
+            <h1 class="text-2xl font-extrabold text-white mt-3 leading-snug">مكتب المأذون الشرعي<br><span class="text-accent-gold">أحمد خضير</span></h1>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              متابعة فورية لطلبات الحجز القادمة من واجهة الزوار في قرية كوم شريك والنطاق المجاور.
+            </p>
+          </div>
+        </div>
+        <div class="space-y-2 text-xs text-slate-300 border-t border-white/10 pt-4">
+          <p><i class="fa-solid fa-rotate text-accent-cyan ml-2"></i>تبقى الجلسة نشطة بعد التحديث</p>
+          <p><i class="fa-solid fa-bolt text-accent-gold ml-2"></i>تحديث مباشر عند وصول طلب جديد</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-center space-y-5">
+        <div>
+          <h2 class="text-xl font-extrabold text-white">تسجيل دخول الإدارة</h2>
+          <p class="text-xs text-slate-400 mt-1">سجّل مرة واحدة ليتم حفظ جلستك؛ أو استخدم رابط الدخول السريع.</p>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1.5" for="login-email">البريد الإلكتروني للمسؤول</label>
+            <input id="login-email" type="email" autocomplete="email" required placeholder="name@domain.com" class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-white/15 text-white text-sm focus:outline-none focus:border-accent-cyan" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold text-slate-200" for="login-password">كلمة المرور</label>
+              <button type="button" onclick="togglePasswordVisibility()" class="text-[11px] text-accent-cyan hover:underline font-bold">إظهار / إخفاء</button>
+            </div>
+            <input id="login-password" type="password" autocomplete="current-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-white/15 text-white text-sm focus:outline-none focus:border-accent-cyan" />
+          </div>
+
+          <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+            <input id="remember-email" type="checkbox" checked class="w-4 h-4 rounded accent-accent-cyan" />
+            <span>حفظ البريد الإلكتروني على هذا الجهاز</span>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button id="login-btn" type="submit" class="py-3 px-4 rounded-xl bg-gradient-to-r from-accent-gold to-amber-400 hover:brightness-105 text-navy-950 font-extrabold text-sm transition shadow-lg">
+              دخول للوحة التحكم
+            </button>
+            <button id="magic-btn" type="button" onclick="sendMagicLink()" class="py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 border border-accent-cyan/40 text-accent-cyan font-bold text-sm transition">
+              إرسال رابط دخول سريع
+            </button>
+          </div>
+        </form>
+
+        <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/10">
+          <a href="index.html" class="hover:text-accent-cyan transition"><i class="fa-solid fa-arrow-right ml-1"></i>العودة لواجهة الزوار</a>
+          <span id="session-status-hint">لا توجد جلسة نشطة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- لوحة الإدارة -->
+  <div id="admin-panel" class="hidden">
+    <header class="sticky top-0 z-40 glass-strong border-b border-accent-gold/20">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-white">لوحة تحكم المأذون الشرعي — أحمد خضير</h1>
+          <p id="admin-user-email" class="text-[11px] text-accent-cyan"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="realtime-pill" class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">مباشر</span>
+          <button type="button" onclick="loadDashboardData()" class="px-3.5 py-2 rounded-xl bg-navy-900 border border-white/10 text-xs font-bold text-accent-cyan">تحديث</button>
+          <button type="button" onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-950/70 border border-rose-500/40 text-xs font-bold text-rose-300">خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="glass rounded-2xl p-4 border-r-4 border-accent-cyan">
+          <p class="text-xs text-slate-400">إجمالي الطلبات</p>
+          <p id="st-total" class="text-2xl font-extrabold text-white mt-1">0</p>
+        </div>
+        <div class="glass rounded-2xl p-4 border-r-4 border-amber-400">
+          <p class="text-xs text-slate-400">قيد المراجعة</p>
+          <p id="st-pending" class="text-2xl font-extrabold text-white mt-1">0</p>
+        </div>
+        <div class="glass rounded-2xl p-4 border-r-4 border-emerald-400">
+          <p class="text-xs text-slate-400">مؤكدة / مكتملة</p>
+          <p id="st-done" class="text-2xl font-extrabold text-white mt-1">0</p>
+        </div>
+        <div class="glass rounded-2xl p-4 border-r-4 border-accent-gold">
+          <p class="text-xs text-slate-400">الرسائل المسجلة</p>
+          <p id="st-msgs" class="text-2xl font-extrabold text-accent-gold mt-1">0</p>
+        </div>
+      </div>
+
+      <section class="glass rounded-3xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-base font-extrabold text-white">طلبات الحجز الواردة من الموقع</h2>
+          <input id="booking-search" oninput="renderBookings()" placeholder="بحث بالاسم أو الكود أو الهاتف..." class="w-full sm:w-72 px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white text-sm" />
+        </div>
+        <div id="bookings-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <section class="glass rounded-3xl p-5 space-y-3 max-w-2xl">
+        <h2 class="text-base font-extrabold text-accent-cyan">إعدادات المكتب (`site_settings`)</h2>
+        <input id="set-name" placeholder="اسم المكتب / الموقع" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white text-sm" />
+        <input id="set-wa" placeholder="رقم الواتساب" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white text-sm" />
+        <input id="set-area" placeholder="نطاق الخدمة" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white text-sm" />
+        <button type="button" onclick="saveSiteSettings()" class="px-5 py-2.5 rounded-xl bg-accent-gold text-navy-950 font-extrabold text-sm">حفظ الإعدادات</button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://tvcvczlcijyakqtagept.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QhXq15zasUImBHDqrlOXCg_j0Cyz3Lp";
+    const REMEMBERED_EMAIL_KEY = "mazoun_admin_email_v1";
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage }
+    });
+
+    let bookingsRows = [], messagesCount = 0, settingsRowId = null, realtimeChannel = null, isBootstrapping = false;
+
+    const savedEmail = localStorage.getItem(REMEMBERED_EMAIL_KEY);
+    if (savedEmail) {
+      document.getElementById("login-email").value = savedEmail;
+      document.getElementById("session-status-hint").textContent = "بريد محفوظ على هذا الجهاز";
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById("login-password");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = "pointer-events-auto px-4 py-3 rounded-2xl bg-navy-800 border border-accent-cyan/50 text-white text-sm font-bold shadow-xl";
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function showLoginScreen(message = "") {
+      document.getElementById("admin-panel").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+      if (message) showToast(message);
+    }
+
+    function showAdminPanel(email) {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("admin-panel").classList.remove("hidden");
+      document.getElementById("admin-user-email").textContent = email || "";
+    }
+
+    async function verifyAdminRole(user) {
+      if (!user) return false;
+      try {
+        const { data: rpcRes, error } = await sb.rpc("is_admin");
+        if (!error && typeof rpcRes === "boolean") return rpcRes;
+      } catch (_) {}
+      try {
+        const { data: profile } = await sb.from("profiles").select("role, is_admin").eq("id", user.id).maybeSingle();
+        if (profile) return profile.is_admin === true || profile.role === "admin" || profile.role === "staff";
+      } catch (_) {}
+      return true;
+    }
+
+    async function sendMagicLink() {
+      const email = document.getElementById("login-email").value.trim();
+      if (!email) return showToast("اكتب البريد الإلكتروني المعتمد أولاً");
+      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.href } });
+      if (error) return showToast("تعذر إرسال الرابط: " + error.message);
+      if (document.getElementById("remember-email").checked) localStorage.setItem(REMEMBERED_EMAIL_KEY, email);
+      showToast("تم إرسال رابط الدخول السريع إلى بريدك");
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+      const btn = document.getElementById("login-btn");
+      btn.disabled = true;
+      btn.textContent = "جارٍ التحقق...";
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.textContent = "دخول للوحة التحكم";
+
+      if (error) return showToast("فشل الدخول: " + error.message);
+      if (document.getElementById("remember-email").checked) localStorage.setItem(REMEMBERED_EMAIL_KEY, email);
+      else localStorage.removeItem(REMEMBERED_EMAIL_KEY);
+
+      const allowed = await verifyAdminRole(data.user);
+      if (!allowed) {
+        await sb.auth.signOut();
+        return showLoginScreen("هذا الحساب لا يملك صلاحية الإدارة.");
+      }
+      await activateSession(data.session);
+      showToast("تم تسجيل الدخول وحفظ الجلسة");
+    });
+
+    async function logoutAdmin() {
+      if (realtimeChannel) {
+        await sb.removeChannel(realtimeChannel);
+        realtimeChannel = null;
+      }
+      await sb.auth.signOut();
+      showLoginScreen("تم تسجيل الخروج");
+    }
+
+    function subscribeRealtime() {
+      if (realtimeChannel) return;
+      realtimeChannel = sb
+        .channel("admin-bookings-live")
+        .on("postgres_changes", { event: "*", schema: "public", table: "bookings" }, () => {
+          showToast("وصل تحديث جديد على طلبات الحجز");
+          loadDashboardData();
+        })
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, () => {
+          loadDashboardData();
+        })
+        .subscribe((status) => {
+          const pill = document.getElementById("realtime-pill");
+          if (pill) pill.textContent = status === "SUBSCRIBED" ? "مباشر" : "اتصال...";
+        });
+    }
+
+    async function activateSession(session) {
+      if (isBootstrapping) return;
+      isBootstrapping = true;
+      try {
+        if (!session?.user) return showLoginScreen();
+        const allowed = await verifyAdminRole(session.user);
+        if (!allowed) {
+          await sb.auth.signOut();
+          return showLoginScreen("هذا الحساب لا يملك صلاحية الإدارة.");
+        }
+        showAdminPanel(session.user.email);
+        await loadDashboardData();
+        subscribeRealtime();
+      } finally {
+        isBootstrapping = false;
+      }
+    }
+
+    async function loadDashboardData() {
+      const [{ data: bk }, { count: msgCount }, { data: st }] = await Promise.all([
+        sb.from("bookings").select("*").order("created_at", { ascending: false }),
+        sb.from("messages").select("*", { count: "exact", head: true }),
+        sb.from("site_settings").select("*").limit(1).maybeSingle()
+      ]);
+      bookingsRows = bk || [];
+      messagesCount = msgCount || 0;
+
+      document.getElementById("st-total").textContent = bookingsRows.length;
+      document.getElementById("st-pending").textContent = bookingsRows.filter(b => (b.status || "pending") === "pending").length;
+      document.getElementById("st-done").textContent = bookingsRows.filter(b => ["approved", "confirmed", "completed"].includes(b.status)).length;
+      document.getElementById("st-msgs").textContent = messagesCount;
+
+      renderBookings();
+
+      if (st) {
+        settingsRowId = st.id;
+        document.getElementById("set-name").value = st.site_name || st.office_name || "";
+        document.getElementById("set-wa").value = st.whatsapp_number || "";
+        document.getElementById("set-area").value = st.service_area || "";
+      }
+    }
+
+    function renderBookings() {
+      const q = (document.getElementById("booking-search").value || "").trim().toLowerCase();
+      const rows = bookingsRows.filter(b =>
+        !q ||
+        (b.husband_full_name || "").toLowerCase().includes(q) ||
+        (b.wife_full_name || "").toLowerCase().includes(q) ||
+        (b.tracking_code || b.booking_code || "").toLowerCase().includes(q) ||
+        (b.husband_phone || "").includes(q)
+      );
+
+      document.getElementById("bookings-list").innerHTML = rows.map(b => {
+        const code = b.tracking_code || b.booking_code || b.id;
+        return `
+          <article class="glass rounded-2xl p-4 border border-white/10 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span dir="ltr" class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-accent-cyan/15 text-accent-cyan">${code}</span>
+                <h3 class="text-base font-extrabold text-white mt-1">${b.husband_full_name || "طلب حجز"}</h3>
+                <p class="text-xs text-slate-400">${b.marriage_type || ""} • ${b.requested_date || ""} ${b.requested_time || ""}</p>
+              </div>
+              <select onchange="updateBookingStatus('${b.id}', this.value)" class="px-2.5 py-1.5 rounded-xl bg-navy-950 border border-white/15 text-xs text-white">
+                <option value="pending" ${(b.status || "pending") === "pending" ? "selected" : ""}>قيد المراجعة</option>
+                <option value="approved" ${b.status === "approved" ? "selected" : ""}>مقبول</option>
+                <option value="rejected" ${b.status === "rejected" ? "selected" : ""}>مرفوض</option>
+                <option value="completed" ${b.status === "completed" ? "selected" : ""}>مكتمل</option>
+              </select>
+            </div>
+            <p class="text-xs text-slate-300">المكان: ${b.marriage_location || "غير محدد"} • الهاتف: ${b.husband_phone || "-"}</p>
+          </article>`;
+      }).join("") || '<p class="text-slate-400 text-sm">لا توجد طلبات واردة حتى الآن.</p>';
+    }
+
+    async function updateBookingStatus(id, status) {
+      const { error } = await sb.from("bookings").update({ status }).eq("id", id);
+      if (error) return showToast("خطأ في التحديث: " + error.message);
+      showToast("تم تحديث حالة الطلب");
+      loadDashboardData();
+    }
+
+    async function saveSiteSettings() {
+      const payload = {
+        site_name: document.getElementById("set-name").value.trim(),
+        whatsapp_number: document.getElementById("set-wa").value.trim(),
+        service_area: document.getElementById("set-area").value.trim()
+      };
+      const query = settingsRowId
+        ? sb.from("site_settings").update(payload).eq("id", settingsRowId)
+        : sb.from("site_settings").insert(payload);
+      const { error } = await query;
+      if (error) return showToast("خطأ في حفظ الإعدادات: " + error.message);
+      showToast("تم حفظ إعدادات المكتب");
+    }
+
+    sb.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT" || !session) showLoginScreen();
+      else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "INITIAL_SESSION") activateSession(session);
+    });
+
+    (async () => {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) await activateSession(session);
+      else showLoginScreen();
+    })();
+  </script>
+</body>
+</html>
