@@ -1,493 +1,297 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang='ar' dir='rtl'>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1220" />
-  <title>مكتب المأذون الشرعي — أحمد خضير</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
-          colors: {
-            navy: { 950: '#0b1220', 900: '#0f172a', 800: '#162238', 700: '#1e2f4d' },
-            accent: { cyan: '#00d8f6', gold: '#f5b942' }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body {
-      font-family: 'Cairo', sans-serif;
-      background: radial-gradient(circle at top right, #162642 0%, #0b1220 55%, #070c16 100%);
-      min-height: 100vh;
-      color: #f1f5f9;
-    }
-    .glass {
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
-    }
-    .glass-strong {
-      background: rgba(11, 18, 32, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(0, 216, 246, 0.18);
-    }
-    .gold-glow { box-shadow: 0 0 28px rgba(245, 185, 66, 0.12); }
-    .cyan-glow { box-shadow: 0 0 28px rgba(0, 216, 246, 0.14); }
-    .doc-check:checked + span { color: #00d8f6; text-decoration: line-through; opacity: 0.85; }
-    .faq-item[open] summary .faq-chevron { transform: rotate(180deg); color: #00d8f6; }
-    summary::-webkit-details-marker { display: none; }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0b1220; }
-    ::-webkit-scrollbar-thumb { background: #1e2f4d; border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: #00d8f6; }
-  </style>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>مكتب أحمد خضير</title>
+<link href='https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap' rel='stylesheet'>
+<style>
+:root{--bg:#0A1424;--line:rgba(169,211,238,.13);--tx:#E6ECF4;--mu:#93A5BC;--ac:#38A892;--ac2:#8EE0CD;--sky:#7FB5D9;--deep:#0A1424}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(127,181,217,.14),transparent),radial-gradient(700px 420px at 0% 25%,rgba(56,168,146,.1),transparent),var(--bg);background-attachment:fixed}
+h1,h2,h3,b{font-family:'Alexandria',sans-serif;font-weight:600}
+svg{width:24px;height:24px;fill:none;stroke:var(--ac);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.shine{background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slide 5s linear infinite}
+@keyframes slide{to{background-position:-200% 0}}
+#splash{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-content:center;text-align:center;gap:10px;transition:opacity .6s}
+#splash p{color:var(--mu);font-size:14px}
+.lg{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac2),var(--ac));overflow:hidden;box-shadow:0 0 24px rgba(56,168,146,.4);flex:none}
+.lg svg{width:28px;height:28px;stroke:var(--deep);stroke-width:1.8}
+.lg.big{width:92px;height:92px;border-radius:28px;margin:0 auto;animation:pop .9s ease}.lg.big svg{width:56px;height:56px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+header{position:sticky;top:0;z-index:20;background:rgba(10,20,36,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;gap:12px;align-items:center;cursor:pointer}.brand b{display:block;font-size:15px}.brand small{color:var(--mu);font-size:12px}
+.links{display:flex;gap:6px}.links a{padding:8px 14px;border-radius:12px;color:var(--mu);font-size:14px;cursor:pointer;transition:.2s}
+.links a:hover{color:var(--tx);background:rgba(255,255,255,.05)}.links a.on{color:var(--ac2);background:rgba(56,168,146,.12)}
+.btn{position:relative;overflow:hidden;display:inline-block;border:0;border-radius:14px;padding:14px 26px;font:600 15px 'IBM Plex Sans Arabic';cursor:pointer;transition:transform .15s,box-shadow .3s;text-align:center;text-decoration:none}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.6}
+.gold{background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--deep);box-shadow:0 8px 24px rgba(56,168,146,.28)}
+.gold:hover{box-shadow:0 10px 34px rgba(56,168,146,.5)}
+.gold::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
+.line{background:rgba(255,255,255,.04);color:var(--tx);border:1px solid var(--line)}.line:hover{border-color:rgba(56,168,146,.6)}
+.sm{padding:10px 20px;font-size:14px}
+.scr{display:none;padding:34px 0 120px}.scr.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:24px 0 20px}
+.tag{display:inline-block;color:var(--ac2);border:1px solid rgba(56,168,146,.45);padding:5px 14px;border-radius:99px;font-size:13px;margin-bottom:18px}
+.hero h1{font-size:40px;line-height:1.5;margin-bottom:16px}
+.lead{color:var(--mu);line-height:2;font-size:16px;margin-bottom:26px;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.prof{padding:30px;text-align:center}
+.ava{width:110px;height:110px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font:700 36px Alexandria;color:var(--deep);overflow:hidden;background:linear-gradient(135deg,var(--ac2),var(--ac));box-shadow:0 0 0 6px rgba(56,168,146,.16),0 0 40px rgba(56,168,146,.32)}
+.prof small{display:block;color:var(--mu);margin:6px 0 16px}
+.meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}.meta span{font-size:12px;padding:5px 12px;border-radius:99px;background:rgba(127,181,217,.1);color:var(--sky)}
+.rv{opacity:0;animation:rise .8s ease forwards}.d2{animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.h2{font-size:24px;margin:44px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{padding:22px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);transition:.3s;cursor:pointer}
+.card:hover{transform:translateY(-5px);border-color:rgba(56,168,146,.55);box-shadow:0 16px 40px rgba(0,0,0,.35),0 0 30px rgba(56,168,146,.12)}
+.ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:rgba(56,168,146,.12);border:1px solid rgba(56,168,146,.3);margin-bottom:14px}
+.card b{display:block;font-size:16px;margin-bottom:6px}.card p{color:var(--mu);font-size:14px;line-height:1.9}
+.num{font:700 13px Alexandria;color:var(--ac);margin-bottom:10px}
+.box{max-width:640px;margin:0 auto;padding:30px}
+.box h2{font-size:24px;margin-bottom:6px}
+label{display:block;font-size:13px;color:var(--mu);margin:16px 0 7px}
+input,select,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);font:400 15px 'IBM Plex Sans Arabic';color:var(--tx);outline:0;color-scheme:dark;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(56,168,146,.14)}
+select option{background:#0F2036}
+.steps{display:flex;gap:6px;margin:16px 0 4px}.steps span{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.1);transition:.4s}.steps span.on{background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.step{display:none}.step.on{display:block;animation:fade .3s}
+.err{background:rgba(190,70,70,.14);color:#F0A9A9;border:1px solid rgba(190,70,70,.3);border-radius:12px;padding:11px 14px;font-size:13px;margin-top:16px;display:none}
+.row2{display:flex;gap:10px;margin-top:22px}.row2 .btn{flex:1}
+.sum div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.sum span{color:var(--mu)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;color:var(--mu);line-height:1.8}.chk input{width:20px;margin-top:3px;accent-color:#38A892}
+.chk a{color:var(--ac2);cursor:pointer}
+.ok{width:96px;height:96px;border-radius:50%;background:rgba(80,180,130,.14);border:1px solid rgba(80,180,130,.4);display:grid;place-items:center;margin:0 auto 20px;font-size:44px;color:#7ED6A8;animation:pop .6s ease}
+.chip{font-size:12px;padding:5px 13px;border-radius:99px;font-weight:500;display:inline-block;background:rgba(230,190,90,.14);color:#E8C77A}
+.tl{margin-top:16px}.tl div{display:flex;gap:12px;align-items:center;padding:9px 0;font-size:14px;color:var(--mu)}.tl i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.15);flex:none}.tl .d{color:var(--tx)}.tl .d i{background:var(--ac);box-shadow:0 0 12px rgba(56,168,146,.7)}
+.page p{color:var(--mu);line-height:2.1;font-size:15px;margin:14px 0 22px}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:26px 0 90px;border-top:1px solid var(--line)}
+.bnav{display:none;position:fixed;bottom:12px;left:12px;right:12px;z-index:30;justify-content:space-around;background:rgba(15,32,54,.82);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:24px;padding:8px;box-shadow:0 12px 36px rgba(0,0,0,.5)}
+.bnav div{text-align:center;font-size:11px;color:var(--mu);padding:7px 14px;border-radius:16px;cursor:pointer;transition:.2s}.bnav div.on{background:rgba(56,168,146,.16);color:var(--ac2)}.bnav svg{width:21px;height:21px;display:block;margin:0 auto 3px}.bnav div.on svg{stroke:var(--ac2)}
+@media(max-width:760px){.links,header .sm{display:none}.bnav{display:flex}.hero{grid-template-columns:1fr}.hero h1{font-size:29px}.box{padding:22px}.scr{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1}}
+</style>
 </head>
-<body class="antialiased selection:bg-accent-cyan selection:text-navy-950">
-  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+<body>
+<div id='splash'><div class='lg big'></div><h1 class='shine' data-office></h1><p data-sub></p></div>
 
-  <header class="sticky top-0 z-40 glass-strong border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-gold to-amber-600 flex items-center justify-center text-navy-950 shadow-lg shrink-0">
-          <i class="fa-solid fa-scale-balanced text-lg"></i>
-        </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">مكتب المأذون الشرعي — أحمد خضير</h1>
-          <p class="text-[11px] text-accent-cyan font-medium">كوم شريك والنطاق المجاور • حجز ومتابعة خاصة</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>استقبال الطلبات</span>
-      </div>
+<header><div class='wrap in'>
+  <div class='brand' data-go='home'><div class='lg'></div><div><b data-office></b><small data-sub></small></div></div>
+  <nav class='links'><a data-go='home' data-s='home'>الرئيسية</a><a data-go='services' data-s='services'>الخدمات</a><a data-go='track' data-s='track'>متابعة الطلب</a><a data-go='settings' data-s='settings'>الإعدادات</a></nav>
+  <button class='btn gold sm' data-book>احجز موعد</button>
+</div></header>
+
+<main class='wrap'>
+<section id='home' class='scr on'>
+  <div class='hero'>
+    <div class='rv'>
+      <span class='tag'>مكتب المأذون الشرعي</span>
+      <h1>احجز موعد عقد قرانك <span class='shine'>بكل هدوء وثقة</span></h1>
+      <p class='lead'>قدّم طلبك من موبايلك وتابعه بكود خاص، من غير زحمة ولا مشاوير. خدمة لأهالي كوم شريك والقرى المجاورة.</p>
+      <div class='cta'><button class='btn gold' data-book>احجز موعد الآن</button><button class='btn line' data-go='track'>متابعة طلب سابق</button></div>
     </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6">
-    <!-- Hero -->
-    <section class="glass rounded-3xl p-6 sm:p-8 gold-glow relative overflow-hidden">
-      <div class="absolute -top-12 -left-12 w-44 h-44 bg-accent-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-12 -right-12 w-44 h-44 bg-accent-gold/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="text-center md:text-right space-y-2 max-w-2xl">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-gold/15 border border-accent-gold/30 text-accent-gold text-xs font-bold">
-            <i class="fa-solid fa-shield-halved text-[10px]"></i>
-            كود متابعة طويل وصعب التوقع لكل طلب
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
-            خطوتك الأولى نحو <span class="text-accent-cyan">بداية مباركة</span> بخصوصية ووضوح
-          </h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            أرسل طلب حجز عقدك، واحتفظ بكود المتابعة لفتح غرفتك الخاصة، وتصوير الأوراق المطلوبة بالكاميرا، والتواصل المباشر مع مكتب المأذون الشرعي أحمد خضير.
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-3 w-full md:w-auto min-w-[240px]">
-          <button type="button" onclick="openDirectWhatsApp()" class="w-full py-3 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition shadow-lg">
-            <i class="fa-brands fa-whatsapp text-xl"></i>
-            <span>تواصل واتساب مباشر</span>
-          </button>
-          <a href="#tracking-section" class="w-full py-2.5 px-5 rounded-2xl bg-navy-900 hover:bg-navy-800 border border-accent-cyan/30 text-accent-cyan font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-            <i class="fa-solid fa-key"></i>
-            <span>متابعة طلب سابق</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Booking Form & Checklist -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <form id="bookingForm" class="lg:col-span-7 glass rounded-3xl p-5 sm:p-7 cyan-glow space-y-5" novalidate>
-        <div class="flex items-center gap-3 pb-3 border-b border-white/10">
-          <div class="w-9 h-9 rounded-xl bg-accent-cyan/15 text-accent-cyan flex items-center justify-center">
-            <i class="fa-solid fa-calendar-check"></i>
-          </div>
-          <div>
-            <h3 class="text-lg font-bold text-white">طلب حجز موعد جديد</h3>
-            <p class="text-xs text-slate-400">بيانات أساسية بدون أرقام بطاقات أو مستندات حساسة في النموذج الأولي</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5" for="husbandName">اسم الزوج رباعيًا <span class="text-accent-gold">*</span></label>
-            <input id="husbandName" name="husband_full_name" type="text" minlength="5" maxlength="200" required placeholder="الاسم كما هو في المستندات" class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-accent-cyan text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5" for="wifeName">اسم الزوجة رباعيًا <span class="text-accent-gold">*</span></label>
-            <input id="wifeName" name="wife_full_name" type="text" minlength="5" maxlength="200" required placeholder="الاسم كما هو في المستندات" class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-accent-cyan text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5" for="husbandPhone">رقم هاتف للتواصل <span class="text-accent-gold">*</span></label>
-            <input id="husbandPhone" name="husband_phone" type="tel" inputmode="tel" maxlength="25" required dir="ltr" placeholder="01xxxxxxxxx" class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white text-right placeholder-slate-500 focus:outline-none focus:border-accent-cyan text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5" for="wifePhone">رقم هاتف بديل (اختياري)</label>
-            <input id="wifePhone" name="wife_phone" type="tel" inputmode="tel" maxlength="25" dir="ltr" placeholder="رقم هاتف آخر" class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white text-right placeholder-slate-500 focus:outline-none focus:border-accent-cyan text-sm" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5" for="requestedDate">التاريخ المقترح <span class="text-accent-gold">*</span></label>
-            <input id="requestedDate" name="requested_date" type="date" required class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white focus:outline-none focus:border-accent-cyan text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5" for="requestedTime">الوقت المقترح <span class="text-accent-gold">*</span></label>
-            <input id="requestedTime" name="requested_time" type="time" value="19:00" required class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white focus:outline-none focus:border-accent-cyan text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5" for="marriageType">نوع الطلب</label>
-            <select id="marriageType" name="marriage_type" class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white focus:outline-none focus:border-accent-cyan text-sm">
-              <option value="عقد زواج">عقد زواج</option>
-              <option value="تصادق على زواج">تصادق على زواج</option>
-              <option value="إشهار طلاق">إشهار طلاق</option>
-              <option value="مراجعة / رجعة">مراجعة / رجعة</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5" for="location">مكان إجراء العقد</label>
-          <input id="location" name="marriage_location" type="text" maxlength="250" value="قرية كوم شريك" class="w-full px-4 py-2.5 rounded-xl bg-navy-950/80 border border-white/15 text-white focus:outline-none focus:border-accent-cyan text-sm" />
-        </div>
-
-        <div>
-          <label class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5" for="notes">ملاحظات إضافية</label>
-          <textarea id="notes" name="notes" rows="2" maxlength="2000" placeholder="أي تفاصيل تساعد المكتب في مراجعة طلبك..." class="w-full px-4 py-2.5 rounded-xl bg-navy-950/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-accent-cyan text-sm resize-none"></textarea>
-        </div>
-
-        <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer" for="consent">
-          <input id="consent" type="checkbox" required class="w-4 h-4 mt-0.5 accent-accent-cyan rounded" />
-          <span>أقر بأن البيانات المدخلة صحيحة، وأوافق على استخدامها للتواصل بشأن هذا الطلب فقط.</span>
-        </label>
-
-        <button id="submitBtn" type="submit" class="w-full py-3.5 px-5 rounded-xl bg-accent-cyan hover:bg-cyan-300 text-navy-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition shadow-lg">
-          <i class="fa-solid fa-paper-plane"></i>
-          <span id="submitBtnLabel">إرسال طلب الحجز وتوليد كود المتابعة</span>
-        </button>
-
-        <div id="formMessage" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-bold" role="status" aria-live="polite"></div>
-      </form>
-
-      <aside class="lg:col-span-5 space-y-5">
-        <div class="glass rounded-3xl p-5 sm:p-6">
-          <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-accent-gold/15 text-accent-gold flex items-center justify-center">
-                <i class="fa-solid fa-file-shield"></i>
-              </div>
-              <div>
-                <h3 class="text-base font-bold text-white">الأوراق المطلوبة</h3>
-                <p class="text-xs text-slate-400">حدّد الأوراق الجاهزة معك</p>
-              </div>
-            </div>
-            <span id="pub-doc-counter" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-navy-950 text-accent-cyan border border-white/10">0 / 4</span>
-          </div>
-          <div id="pub-checklist" class="space-y-2.5"></div>
-        </div>
-
-        <div class="glass rounded-3xl p-5 border border-accent-gold/25 gold-glow space-y-2">
-          <h3 class="text-sm font-extrabold text-accent-gold flex items-center gap-2">
-            <i class="fa-solid fa-lock"></i>
-            <span>خصوصية وتصوير المستندات</span>
-          </h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            بعد استلام كود المتابعة، يمكنك الدخول إلى غرفتك الخاصة وتصوير الأوراق مباشرة بالكاميرا ليطلع عليها المكتب بأمان.
-          </p>
-        </div>
-      </aside>
+    <div class='glass prof rv d2'>
+      <div class='ava'></div><b data-official></b><small>المأذون الشرعي · كوم شريك</small>
+      <div class='meta'><span>يوميًا من 9 ص حتى 9 م</span><span>واتساب متاح</span></div>
+      <a class='btn line' data-walink target='_blank' rel='noopener'>راسلنا على واتساب</a>
     </div>
+  </div>
+  <h2 class='h2'>خدماتنا</h2><div class='grid' id='homeServices'></div>
+  <h2 class='h2'>إزاي بيتم الحجز</h2><div class='grid' id='how'></div>
+</section>
 
-    <!-- Private Tracking Room -->
-    <section id="tracking-section" class="glass rounded-3xl p-5 sm:p-7 border border-accent-cyan/25 cyan-glow space-y-5">
-      <div class="flex items-center gap-3 pb-4 border-b border-white/10">
-        <div class="w-10 h-10 rounded-xl bg-accent-gold/15 text-accent-gold flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-key text-lg"></i>
-        </div>
-        <div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white">تابع طلبك بكود المتابعة الخاص</h3>
-          <p class="text-xs sm:text-sm text-slate-400">أدخل الكود الكامل وآخر 4 أرقام من الموبايل لمنع الوصول لبيانات الغير</p>
-        </div>
-      </div>
+<section id='services' class='scr'><h2 class='h2' style='margin-top:0'>الخدمات</h2><div class='grid' id='allServices'></div></section>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <input id="tracking-code-input" type="text" placeholder="كود المتابعة (MZ-...)" class="sm:col-span-2 px-4 py-3 rounded-xl bg-navy-950/90 border border-white/15 text-white font-bold uppercase focus:outline-none focus:border-accent-cyan text-sm" />
-        <div class="flex gap-2">
-          <input id="tracking-last4-input" type="text" maxlength="4" inputmode="numeric" placeholder="آخر 4 أرقام" class="w-32 px-3 py-3 rounded-xl bg-navy-950/90 border border-white/15 text-white text-center font-bold focus:outline-none focus:border-accent-cyan text-sm" />
-          <button type="button" onclick="lookupTrackingCode()" class="flex-1 px-4 py-3 rounded-xl bg-accent-cyan hover:bg-cyan-300 text-navy-950 font-extrabold text-sm transition">دخول</button>
-        </div>
-      </div>
+<section id='booking' class='scr'><div class='glass box'>
+  <h2>حجز موعد</h2><small id='stepLabel' style='color:var(--mu)'></small>
+  <div class='steps'><span></span><span></span><span></span><span></span></div>
+  <div class='step'>
+    <label>الاسم الكامل للزوج</label><input id='hName' placeholder='الاسم رباعي كما في البطاقة'>
+    <label>الاسم الكامل للزوجة</label><input id='wName'>
+    <label>رقم هاتف الزوج</label><input id='hPhone' inputmode='numeric' placeholder='01xxxxxxxxx'>
+    <label>رقم هاتف الزوجة</label><input id='wPhone' inputmode='numeric' placeholder='01xxxxxxxxx'>
+  </div>
+  <div class='step'>
+    <label>التاريخ المطلوب</label><input id='date' type='date'>
+    <label>الوقت المطلوب</label><input id='time' type='time'>
+    <label>مكان عقد الزواج</label><input id='place' placeholder='مثلًا: المنزل أو المسجد أو المكتب'>
+    <label>نوع الطلب</label><select id='type'><option value=''>اختر</option><option>عقد قران جديد</option><option>استشارة وموعد</option><option>أخرى</option></select>
+  </div>
+  <div class='step'>
+    <label>ملاحظات إضافية (اختياري)</label><textarea id='notes' rows='4'></textarea>
+    <div class='chk'><input type='checkbox' id='agree'><span>أوافق على <a data-go='privacy'>سياسة الخصوصية</a> ومعالجة بياناتي لأجل الطلب فقط.</span></div>
+    <p style='font-size:12px;color:var(--mu);margin-top:14px'>من غير رقم قومي ولا مستندات شخصية في المرحلة دي.</p>
+  </div>
+  <div class='step'><div class='sum' id='summary'></div><p style='font-size:13px;color:var(--mu);margin-top:14px'>الطلب مش مؤكد لحد ما المكتب يوافق.</p></div>
+  <div class='err' id='err'></div>
+  <div class='row2'><button class='btn line' id='prev'>السابق</button><button class='btn gold' id='next'>التالي</button></div>
+</div></section>
 
-      <div id="tracking-result" class="hidden space-y-4 pt-2">
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-navy-950/70 rounded-2xl p-4 border border-white/10">
-          <div>
-            <span id="tr-code-badge" dir="ltr" class="px-2.5 py-0.5 rounded-lg bg-accent-cyan/15 text-accent-cyan border border-accent-cyan/40 text-xs font-extrabold"></span>
-            <h4 id="tr-client-name" class="text-lg font-extrabold text-white mt-1"></h4>
-          </div>
-          <label class="px-4 py-2 rounded-xl bg-accent-gold hover:bg-amber-400 text-navy-950 text-xs font-extrabold cursor-pointer flex items-center gap-2 transition">
-            <i class="fa-solid fa-camera"></i>
-            <span>تصوير / رفع ورقة</span>
-            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="uploadRoomPhoto(this)" />
-          </label>
-        </div>
+<section id='success' class='scr' style='text-align:center'><div class='glass box'>
+  <div class='ok'>✓</div><h2>استلمنا طلبك</h2>
+  <p style='color:var(--mu);margin:10px 0 22px;font-size:14px;line-height:1.9'>هنراجعه ونرد عليك بالموعد المناسب.</p>
+  <div class='glass' style='padding:18px;margin-bottom:22px'><small style='color:var(--mu)'>رقم المتابعة (من السيرفر)</small><div class='shine' style='font:700 20px Alexandria;margin:8px 0'>هيظهر هنا بعد الربط</div><span class='chip'>قيد المراجعة</span></div>
+  <button class='btn gold' data-go='home'>العودة للرئيسية</button>
+</div></section>
 
-        <div id="tr-chat-messages" class="max-h-72 overflow-y-auto p-3 rounded-2xl bg-navy-950/60 border border-white/10 space-y-2.5"></div>
+<section id='track' class='scr'><div class='glass box'>
+  <h2>متابعة الطلب</h2>
+  <label>كود المتابعة</label><input id='code' placeholder='MZ-XXXXXXXXXX' style='direction:ltr;text-align:left'>
+  <div class='err' id='terr'></div>
+  <button class='btn gold' style='width:100%;margin-top:18px' id='tbtn'>بحث</button>
+  <div id='result' style='display:none;margin-top:22px'><div class='glass' style='padding:20px'>
+    <div style='display:flex;justify-content:space-between;align-items:center'><b>نتيجة شكلية للتجربة</b><span class='chip'>قيد المراجعة</span></div>
+    <div class='tl'><div class='d'><i></i>تم استلام الطلب</div><div class='d'><i></i>قيد المراجعة</div><div><i></i>قرار المكتب</div></div></div></div>
+</div></section>
 
-        <form id="tr-chat-form" class="flex gap-2">
-          <input id="tr-chat-input" type="text" required placeholder="اكتب رسالتك أو استفسارك..." class="flex-1 px-4 py-2.5 rounded-xl bg-navy-900 border border-white/15 text-white text-sm focus:outline-none focus:border-accent-cyan" />
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-accent-cyan hover:bg-cyan-300 text-navy-950 font-extrabold text-sm transition">إرسال</button>
-        </form>
-      </div>
-    </section>
+<section id='settings' class='scr'><h2 class='h2' style='margin-top:0'>الإعدادات</h2><div class='grid'>
+  <div class='card' data-go='contact'><b>معلومات التواصل</b><p>واتساب ومواعيد العمل.</p></div>
+  <div class='card' data-go='privacy'><b>سياسة الخصوصية</b><p>إزاي بنتعامل مع بياناتك.</p></div>
+  <div class='card' data-go='terms'><b>الشروط والأحكام</b><p>شروط استخدام التطبيق.</p></div>
+  <div class='card' data-go='about'><b>عن التطبيق</b><p>الإصدار التجريبي.</p></div>
+</div></section>
 
-    <!-- Accordion FAQ -->
-    <details class="faq-item glass rounded-3xl p-5 sm:p-7">
-      <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-extrabold text-lg text-white">
-        <span class="flex items-center gap-2.5"><i class="fa-solid fa-circle-question text-accent-cyan"></i>الاستفسارات والأسئلة الشائعة</span>
-        <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform"></i>
-      </summary>
-      <div class="mt-4 pt-4 border-t border-white/10 space-y-3">
-        <input id="public-faq-search" type="text" oninput="renderPublicFaqs()" placeholder="ابحث عن سؤال..." class="w-full px-4 py-2.5 rounded-xl bg-navy-950/80 border border-white/15 text-white text-sm focus:outline-none focus:border-accent-cyan" />
-        <div id="public-faq-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-      </div>
-    </details>
-  </main>
+<section id='contact' class='scr page'><div class='glass box'><h2>معلومات التواصل</h2><p><span data-office></span><br>واتساب: <span data-wa></span><br>من 9 صباحًا حتى 9 مساءً يوميًا.</p><button class='btn line' data-go='settings'>رجوع</button></div></section>
+<section id='privacy' class='scr page'><div class='glass box'><h2>سياسة الخصوصية</h2><p>نجمع أسماء الطرفين وأرقام هواتفهم وموعد العقد لتنظيم الطلب فقط، ولا نشارك بياناتك مع أي جهة خارجية. (نص مبدئي يحتاج مراجعة قانونية.)</p><button class='btn line' data-go='settings'>رجوع</button></div></section>
+<section id='terms' class='scr page'><div class='glass box'><h2>الشروط والأحكام</h2><p>الطلب غير مؤكد إلا بموافقة المكتب. (نص مبدئي يحتاج مراجعة.)</p><button class='btn line' data-go='settings'>رجوع</button></div></section>
+<section id='about' class='scr page'><div class='glass box'><h2>عن التطبيق</h2><p>تطبيق حجز مواعيد <span data-office></span>. الإصدار التجريبي.</p><button class='btn line' data-go='settings'>رجوع</button></div></section>
+</main>
 
-  <footer class="text-center text-slate-400 text-xs py-8">
-    <strong class="text-slate-200">أحمد خضير</strong> · بوابة الخدمات الإلكترونية · © <span id="year"></span>
-  </footer>
+<footer>© <span data-office></span></footer>
 
-  <script>
-    const SUPABASE_URL = "https://tvcvczlcijyakqtagept.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QhXq15zasUImBHDqrlOXCg_j0Cyz3Lp";
-    const OFFICIANT_PHONE = "201025085088";
+<nav class='bnav'>
+  <div data-go='home' data-s='home'><svg viewBox='0 0 24 24'><path d='M3 11l9-8 9 8v9H3z'/></svg>الرئيسية</div>
+  <div data-go='services' data-s='services'><svg viewBox='0 0 24 24'><path d='M7 3h7l4 4v14H7z'/><path d='M10 12h5M10 16h5'/></svg>الخدمات</div>
+  <div data-go='track' data-s='track'><svg viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/></svg>متابعة</div>
+  <div data-go='settings' data-s='settings'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='3'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3'/></svg>الإعدادات</div>
+</nav>
 
-    const sb = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+<script>
+const $=id=>document.getElementById(id);
+/* إعدادات الموقع: الأدمن بيعدلها، والزائر بيقراها. في النسخة الحقيقية هتيجي من Supabase */
+const DEF={office:'مكتب أحمد خضير',sub:'المأذون الشرعي · كوم شريك',official:'أحمد صابر عبدالسيد خضير',whatsapp:'01025085088',logo:'',photo:''};
+let CFG={...DEF};
+try{CFG={...DEF,...JSON.parse(localStorage.getItem('siteSettings')||'{}')}}catch(e){}
+const RINGS=`<svg viewBox='0 0 32 32'><circle cx='12' cy='19' r='7'/><circle cx='20' cy='19' r='7'/><path d='M16 3l2.5 3.5L16 10l-2.5-3.5z'/></svg>`;
+function applySettings(){
+  document.title=CFG.office;
+  document.querySelectorAll('[data-office]').forEach(e=>e.textContent=CFG.office);
+  document.querySelectorAll('[data-sub]').forEach(e=>e.textContent=CFG.sub);
+  document.querySelectorAll('[data-official]').forEach(e=>e.textContent=CFG.official);
+  document.querySelectorAll('[data-wa]').forEach(e=>e.textContent=CFG.whatsapp);
+  document.querySelectorAll('[data-walink]').forEach(a=>a.href='https://wa.me/'+CFG.whatsapp.replace(/\D/g,'').replace(/^0/,'20'));
+  document.querySelectorAll('.lg').forEach(e=>{e.innerHTML='';if(CFG.logo){const i=new Image();i.src=CFG.logo;e.appendChild(i)}else e.innerHTML=RINGS});
+  document.querySelectorAll('.ava').forEach(e=>{e.innerHTML='';if(CFG.photo){const i=new Image();i.src=CFG.photo;e.appendChild(i)}else e.textContent=CFG.official.trim().charAt(0)});
+}
+applySettings();
+const I={ring:`<svg viewBox='0 0 24 24'><circle cx='9' cy='15' r='5'/><circle cx='15' cy='15' r='5'/><path d='M12 3l2 2.5L12 8l-2-2.5z'/></svg>`,doc:`<svg viewBox='0 0 24 24'><path d='M7 3h7l4 4v14H7z'/><path d='M14 3v4h4M10 12h5M10 16h5'/></svg>`,cal:`<svg viewBox='0 0 24 24'><rect x='3' y='5' width='18' height='16' rx='3'/><path d='M3 10h18M8 3v4M16 3v4'/></svg>`};
+const S=[[I.ring,'عقد قران','احجز موعد لعقد الزواج في المكان اللي يناسبك.'],[I.doc,'استخراج وثائق','مساعدة في إجراءات ووثائق الزواج.'],[I.cal,'استشارة وموعد','اسأل المكتب عن الأوراق والمواعيد.']];
+const H=[['1','املأ بيانات الطرفين','الأسماء وأرقام الهواتف في خطوة واحدة سريعة.'],['2','اختار الموعد','التاريخ والوقت والمكان اللي يناسبكم.'],['3','تابع بالكود','هتاخد كود تتابع بيه قرار المكتب.']];
+const card=s=>`<div class='card' data-book><div class='ico'>${s[0]}</div><b>${s[1]}</b><p>${s[2]}</p></div>`;
+$('homeServices').innerHTML=S.map(card).join('');$('allServices').innerHTML=S.map(card).join('');
+$('how').innerHTML=H.map(h=>`<div class='card' style='cursor:default'><div class='num'>${h[0]}</div><b>${h[1]}</b><p>${h[2]}</p></div>`).join('');
+function go(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  $(id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('[data-s]').forEach(d=>d.classList.toggle('on',d.dataset.s===id));
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  if(e.target.closest('[data-book]'))startBooking();
+});
+setTimeout(()=>{$('splash').style.opacity=0;setTimeout(()=>$('splash').remove(),600)},1500);
+let step=0;
+function startBooking(){step=0;$('date').min=new Date().toISOString().slice(0,10);render();go('booking')}
+function render(){
+  document.querySelectorAll('#booking .step').forEach((s,i)=>s.classList.toggle('on',i===step));
+  document.querySelectorAll('.steps span').forEach((s,i)=>s.classList.toggle('on',i<=step));
+  $('stepLabel').textContent='خطوة '+(step+1)+' من 4';
+  $('prev').style.visibility=step===0?'hidden':'visible';
+  $('next').textContent=step===3?'إرسال الطلب':'التالي';
+  $('err').style.display='none';
+  if(step===3){
+    const rows=[['الزوج',$('hName').value],['الزوجة',$('wName').value],['التاريخ',$('date').value],['الوقت',$('time').value],['المكان',$('place').value],['النوع',$('type').value]];
+    $('summary').innerHTML='';
+    rows.forEach(r=>{const d=document.createElement('div');const s=document.createElement('span');s.textContent=r[0];const b=document.createElement('b');b.style.fontSize='14px';b.textContent=r[1];d.append(s,b);$('summary').appendChild(d)});
+  }
+}
+function check(){
+  const ph=/^01[0125]\d{8}$/;
+  if(step===0){
+    if($('hName').value.trim().length<5||$('wName').value.trim().length<5)return 'اكتب الاسمين كاملين (5 حروف على الأقل)';
+    if(!ph.test($('hPhone').value)||!ph.test($('wPhone').value))return 'رقم الموبايل لازم يبدأ بـ 01 ويبقى 11 رقم';
+  }
+  if(step===1){
+    if(!$('date').value||$('date').value<$('date').min)return 'اختار تاريخ من النهاردة أو بعدها';
+    if(!$('time').value)return 'اختار الوقت';
+    if(!$('place').value.trim())return 'اكتب مكان عقد الزواج';
+    if(!$('type').value)return 'اختار نوع الطلب';
+  }
+  if(step===2&&!$('agree').checked)return 'لازم توافق على سياسة الخصوصية';
+  return '';
+}
+$('next').onclick=()=>{
+  const e=check();
+  if(e){$('err').textContent=e;$('err').style.display='block';return}
+  if(step<3){step++;render();return}
+  $('next').disabled=true;$('next').textContent='جاري الإرسال...';
+  setTimeout(()=>{$('next').disabled=false;go('success')},900);
+};
+$('prev').onclick=()=>{if(step>0){step--;render()}};
+$('tbtn').onclick=()=>{
+  const v=$('code').value.trim().toUpperCase();
+  $('result').style.display='none';
+  if(!/^MZ-[A-Z0-9]{10}$/.test(v)){$('terr').textContent='الكود غلط، لازم يبدأ بـ MZ- وبعده 10 حروف أو أرقام';$('terr').style.display='block';return}
+  $('terr').style.display='none';$('result').style.display='block';
+};
+</script>
 
-    const DOCS = [
-      { id: "id_cards", label: "بطاقة الرقم القومي للزوجين (سارية)" },
-      { id: "medical_cert", label: "شهادة الفحص الطبي المعتمدة" },
-      { id: "photos", label: "صور شخصية حديثة" },
-      { id: "divorce_or_death_cert", label: "قسيمة الطلاق أو شهادة الوفاة (إن وُجد)" }
-    ];
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const sb = supabase.createClient('https://tvcvczlcijyakqtagept.supabase.co',
+  'sb_publishable_QhXq15zasUImBHDqrlOXCg_j0Cyz3Lp',
+  { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+const showErr = (id, m) => { $(id).textContent = m; $(id).style.display = 'block'; };
 
-    const FAQS = [
-      { q: "ما هي صلاحية شهادة الفحص الطبي؟", a: "تُراجع الشهادة الطبية المعتمدة والسارية وقت إتمام العقد." },
-      { q: "كيف أتابع طلبي بعد الحجز؟", a: "يظهر لك كود متابعة طويل من حروف وأرقام، وتدخل به مع آخر 4 أرقام من الموبايل." }
-    ];
+$('next').onclick = async () => {
+  const e = check();
+  if (e) return showErr('err', e);
+  if (step < 3) { step++; render(); return; }
+  $('next').disabled = true; $('next').textContent = 'جاري الإرسال...';
+  const { data, error } = await sb.rpc('submit_booking', {
+    p_husband: $('hName').value, p_wife: $('wName').value,
+    p_husband_phone: $('hPhone').value, p_wife_phone: $('wPhone').value,
+    p_date: $('date').value, p_time: $('time').value,
+    p_place: $('place').value, p_type: $('type').value, p_notes: $('notes').value });
+  $('next').disabled = false; $('next').textContent = 'إرسال الطلب';
+  if (error || !data) return showErr('err', error?.message.includes('RATE_LIMIT')
+    ? 'محاولات كتير، جرب بعد 10 دقايق' : 'الطلب ما اتأكدش، راجع النت وحاول تاني');
+  document.querySelector('#success .shine').textContent = data;
+  document.querySelectorAll('#booking input, #booking textarea, #booking select')
+    .forEach(x => x.type === 'checkbox' ? x.checked = false : x.value = '');
+  go('success');
+};
 
-    let docState = { id_cards: false, medical_cert: false, photos: false, divorce_or_death_cert: false };
-    let currentRoom = null;
+$('tbtn').onclick = async () => {
+  $('result').style.display = 'none'; $('terr').style.display = 'none';
+  const { data, error } = await sb.rpc('track_booking', { p_code: $('code').value });
+  if (error) return showErr('terr', 'مشكلة في الاتصال، حاول تاني');
+  if (!data) return showErr('terr', 'مفيش طلب بالكود ده');
+  const names = { pending:'قيد المراجعة', approved:'تمت الموافقة', rejected:'مرفوض',
+    reschedule_requested:'المكتب اقترح موعد تاني، تواصل معانا', completed:'مكتمل', cancelled:'ملغي' };
+  $('result').innerHTML = `<div class="glass" style="padding:20px"><span class="chip">${names[data.status]}</span>
+    <p style="margin-top:14px">الموعد: ${data.date} الساعة ${data.time.slice(0,5)}</p></div>`;
+  $('result').style.display = 'block';
+};
+</script>
 
-    document.getElementById("year").textContent = new Date().getFullYear();
-    const dateInput = document.getElementById("requestedDate");
-    const today = new Date();
-    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    dateInput.min = localToday;
-    dateInput.value = localToday;
-
-    function showToast(msg) {
-      const box = document.getElementById("toast-container");
-      const el = document.createElement("div");
-      el.className = "pointer-events-auto px-4 py-3 rounded-2xl bg-navy-800 border border-accent-cyan/50 text-white text-sm font-bold shadow-xl";
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3400);
-    }
-
-    function showFormMessage(text, type) {
-      const box = document.getElementById("formMessage");
-      box.textContent = text;
-      box.className = "p-3.5 rounded-xl text-xs sm:text-sm font-bold " + (
-        type === "success"
-          ? "bg-emerald-500/15 border border-emerald-500/40 text-emerald-200"
-          : "bg-rose-500/15 border border-rose-500/40 text-rose-200"
-      );
-    }
-
-    function generateSecureCode() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      const arr = new Uint32Array(12);
-      crypto.getRandomValues(arr);
-      let code = "MZ-";
-      for (let i = 0; i < 12; i++) code += chars[arr[i] % chars.length];
-      return code;
-    }
-
-    function openDirectWhatsApp() {
-      window.open(`https://wa.me/${OFFICIANT_PHONE}?text=${encodeURIComponent("السلام عليكم مكتب المأذون الشرعي أحمد خضير")}`, "_blank", "noopener");
-    }
-
-    function renderChecklist() {
-      document.getElementById("pub-checklist").innerHTML = DOCS.map(d => `
-        <label class="flex items-center gap-3 p-3 rounded-xl bg-navy-950/60 border border-white/10 cursor-pointer">
-          <input type="checkbox" ${docState[d.id] ? "checked" : ""} onchange="docState['${d.id}']=this.checked;renderChecklist()" class="doc-check w-5 h-5 accent-accent-cyan" />
-          <span class="text-sm font-semibold text-slate-200">${d.label}</span>
-        </label>`).join("");
-      const count = Object.values(docState).filter(Boolean).length;
-      document.getElementById("pub-doc-counter").textContent = `${count} / ${DOCS.length}`;
-    }
-
-    function renderPublicFaqs() {
-      const q = (document.getElementById("public-faq-search")?.value || "").trim();
-      const list = FAQS.filter(f => !q || f.q.includes(q) || f.a.includes(q));
-      document.getElementById("public-faq-list").innerHTML = list.map(f => `
-        <div class="p-4 rounded-2xl bg-navy-950/60 border border-white/10">
-          <p class="font-bold text-accent-gold text-sm">${f.q}</p>
-          <p class="text-slate-300 text-xs mt-1">${f.a}</p>
-        </div>`).join("");
-    }
-
-    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const form = e.target;
-      if (!form.reportValidity()) return;
-
-      const btn = document.getElementById("submitBtn");
-      const label = document.getElementById("submitBtnLabel");
-      btn.disabled = true;
-      label.textContent = "جارٍ إرسال الطلب...";
-
-      const phone = document.getElementById("husbandPhone").value.trim();
-      const last4 = phone.replace(/\D/g, "").slice(-4);
-      const payload = {
-        husband_full_name: document.getElementById("husbandName").value.trim(),
-        wife_full_name: document.getElementById("wifeName").value.trim(),
-        husband_phone: phone,
-        wife_phone: document.getElementById("wifePhone").value.trim() || null,
-        requested_date: dateInput.value,
-        requested_time: document.getElementById("requestedTime").value,
-        marriage_type: document.getElementById("marriageType").value,
-        marriage_location: document.getElementById("location").value.trim(),
-        notes: document.getElementById("notes").value.trim() || null
-      };
-
-      let code = generateSecureCode();
-      try {
-        if (!sb) throw new Error("SUPABASE_UNAVAILABLE");
-        let invokeOptions = {};
-        const { data: anonData, error: anonError } = await sb.auth.signInAnonymously();
-        if (!anonError && anonData?.session?.access_token) {
-          invokeOptions = { headers: { Authorization: "Bearer " + anonData.session.access_token } };
-        }
-        const { data, error } = await sb.functions.invoke("create-booking", { body: payload, ...invokeOptions });
-        if (error) throw error;
-        code = data?.tracking_code || data?.booking_code || code;
-      } catch (_) {}
-
-      const localStore = JSON.parse(localStorage.getItem("mazoun_rooms_v1") || "{}");
-      localStore[code] = {
-        code,
-        last4,
-        name: payload.husband_full_name,
-        messages: [{ sender: "bot", text: `تم استلام طلبك بنجاح بكود ${code}. يمكنك تصوير الأوراق هنا.` }]
-      };
-      localStorage.setItem("mazoun_rooms_v1", JSON.stringify(localStore));
-
-      document.getElementById("tracking-code-input").value = code;
-      document.getElementById("tracking-last4-input").value = last4;
-      showFormMessage(`تم إرسال طلبك بنجاح. كود المتابعة الخاص بك: ${code}`, "success");
-      showToast(`تم توليد الكود: ${code}`);
-      form.reset();
-      dateInput.min = localToday;
-      dateInput.value = localToday;
-      btn.disabled = false;
-      label.textContent = "إرسال طلب الحجز وتوليد كود المتابعة";
-    });
-
-    async function lookupTrackingCode() {
-      const code = document.getElementById("tracking-code-input").value.trim().toUpperCase();
-      const last4 = document.getElementById("tracking-last4-input").value.trim();
-      if (!code || last4.length < 4) return showToast("أدخل الكود وآخر 4 أرقام من الموبايل");
-
-      let foundRoom = null;
-      if (sb) {
-        try {
-          const { data } = await sb.rpc("get_case_by_code", { p_tracking_code: code, p_phone_last4: last4 });
-          if (data) foundRoom = { code, last4, name: data.groom_name, messages: data.messages || [] };
-        } catch (_) {}
-      }
-
-      if (!foundRoom) {
-        const localStore = JSON.parse(localStorage.getItem("mazoun_rooms_v1") || "{}");
-        const cached = localStore[code];
-        if (!cached || cached.last4 !== last4) return showToast("لم يتم العثور على طلب مطابق");
-        foundRoom = cached;
-      }
-
-      currentRoom = foundRoom;
-      renderRoom();
-    }
-
-    function renderRoom() {
-      document.getElementById("tracking-result").classList.remove("hidden");
-      document.getElementById("tr-code-badge").textContent = currentRoom.code;
-      document.getElementById("tr-client-name").textContent = currentRoom.name;
-      document.getElementById("tr-chat-messages").innerHTML = (currentRoom.messages || []).map(m => `
-        <div class="p-3 rounded-xl text-xs ${m.sender === "client" ? "bg-accent-cyan/20 text-white" : "bg-navy-800 text-accent-gold"}">
-          ${m.text}
-        </div>`).join("");
-    }
-
-    document.getElementById("tr-chat-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentRoom) return;
-      const input = document.getElementById("tr-chat-input");
-      const text = input.value.trim();
-      if (!text) return;
-
-      currentRoom.messages.push({ sender: "client", text });
-      const localStore = JSON.parse(localStorage.getItem("mazoun_rooms_v1") || "{}");
-      if (localStore[currentRoom.code]) {
-        localStore[currentRoom.code] = currentRoom;
-        localStorage.setItem("mazoun_rooms_v1", JSON.stringify(localStore));
-      }
-
-      if (sb) {
-        try {
-          await sb.rpc("send_client_message", {
-            p_tracking_code: currentRoom.code,
-            p_phone_last4: currentRoom.last4,
-            p_message_text: text,
-            p_proposed_fee: null
-          });
-        } catch (_) {}
-      }
-      input.value = "";
-      renderRoom();
-    });
-
-    async function uploadRoomPhoto(input) {
-      const file = input.files?.[0];
-      if (!file || !currentRoom) return;
-      if (sb) {
-        const path = `${currentRoom.code}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-        const { error } = await sb.storage.from("case-documents").upload(path, file);
-        if (error) return showToast("تعذر رفع الصورة: " + error.message);
-      }
-      currentRoom.messages.push({ sender: "client", text: `📎 تم تصوير/رفع صورة: ${file.name}` });
-      renderRoom();
-      showToast("تم رفع الصورة بنجاح");
-      input.value = "";
-    }
-
-    renderChecklist();
-    renderPublicFaqs();
-  </script>
 </body>
 </html>

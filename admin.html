@@ -1,400 +1,215 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang='ar' dir='rtl'>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1220" />
-  <title>لوحة تحكم المأذون — أحمد خضير</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
-          colors: {
-            navy: { 950: '#0b1220', 900: '#0f172a', 800: '#162238', 700: '#1e2f4d' },
-            accent: { cyan: '#00d8f6', gold: '#f5b942' }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body {
-      font-family: 'Cairo', sans-serif;
-      background:
-        radial-gradient(circle at 85% 10%, rgba(0, 216, 246, 0.14), transparent 36%),
-        radial-gradient(circle at 15% 85%, rgba(245, 185, 66, 0.12), transparent 40%),
-        linear-gradient(155deg, #070c16 0%, #0b1220 55%, #111d32 100%);
-      min-height: 100vh;
-      color: #f1f5f9;
-    }
-    .glass {
-      background: rgba(15, 23, 42, 0.68);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-    }
-    .glass-strong {
-      background: rgba(11, 18, 32, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(0, 216, 246, 0.22);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
-    }
-  </style>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='robots' content='noindex'>
+<title>لوحة الإدارة</title>
+<link href='https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap' rel='stylesheet'>
+<style>
+:root{--bg:#0A1424;--line:rgba(169,211,238,.13);--tx:#E6ECF4;--mu:#93A5BC;--ac:#38A892;--ac2:#8EE0CD}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(800px 450px at 85% -10%,rgba(127,181,217,.14),transparent),radial-gradient(700px 420px at 0% 30%,rgba(56,168,146,.1),transparent),var(--bg);background-attachment:fixed}
+h2,h3,b,strong{font-family:'Alexandria',sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:18px}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px;backdrop-filter:blur(12px)}
+.btn{border:1px solid var(--line);border-radius:12px;padding:10px 18px;background:rgba(255,255,255,.05);color:var(--tx);font:600 14px 'IBM Plex Sans Arabic';cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--ac);transform:translateY(-1px)}
+.main{background:linear-gradient(135deg,var(--ac2),var(--ac));color:#0A1424;border:0;box-shadow:0 8px 24px rgba(56,168,146,.3)}
+input,select,textarea{width:100%;padding:12px 14px;margin:6px 0 10px;border-radius:12px;border:1px solid var(--line);background:#0F2036;color:var(--tx);font:400 14px 'IBM Plex Sans Arabic';color-scheme:dark;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+label,small{color:var(--mu);font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:8px}
+.tabs .btn{white-space:nowrap}.tabs .on{background:rgba(56,168,146,.18);border-color:var(--ac);color:var(--ac2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.grid strong{display:block;font-size:30px;color:var(--ac2)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
+.chip{font-size:12px;padding:4px 12px;border-radius:99px;white-space:nowrap}
+.pending{background:rgba(230,190,90,.15);color:#E8C77A}.approved{background:rgba(80,180,130,.17);color:#7ED6A8}.rejected{background:rgba(200,80,80,.17);color:#F0A9A9}.reschedule_requested{background:rgba(150,120,220,.18);color:#C4B2F2}.completed{background:rgba(80,160,210,.18);color:#9BD3F2}.cancelled{background:rgba(150,160,175,.18);color:#B8C2D0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.day{min-height:56px;border-radius:12px;border:1px solid var(--line);padding:6px;cursor:pointer;font-size:14px}
+.day.sel{border-color:var(--ac);background:rgba(56,168,146,.16)}.day.off{background:rgba(200,80,80,.13)}
+.day i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac2);margin:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;padding:16px;z-index:5}
+.modal .glass{width:100%;max-width:460px;max-height:90vh;overflow:auto;background:#0F2036}
+#login{max-width:380px;margin:12vh auto}
+</style>
 </head>
-<body class="antialiased selection:bg-accent-cyan selection:text-navy-950">
-  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+<body>
+<div class='wrap'>
+<div class='glass' id='login'>
+  <h2>دخول الإدارة</h2><small>نسخة تجريبية</small>
+  <input id='email' type='email' placeholder='البريد الإلكتروني'>
+  <input id='pass' type='password' placeholder='كلمة المرور'>
+  <small id='lerr' style='color:#F0A9A9'></small>
+  <button class='btn main' style='width:100%' onclick='login()'>دخول</button>
+</div>
+<div id='app' style='display:none'>
+  <div class='top'><h2 id='title'></h2><button class='btn' onclick='location.reload()'>خروج</button></div>
+  <div class='tabs' id='tabs'></div>
+  <div id='view'></div>
+</div>
+</div>
+<div class='modal' id='modal'><div class='glass' id='box'></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ST={pending:'قيد المراجعة',approved:'تمت الموافقة',rejected:'مرفوض',reschedule_requested:'مطلوب تغيير الموعد',completed:'مكتمل',cancelled:'ملغي'};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+let B=[{n:'مثال: الطلب الأول',d:plus(1),t:'16:00',p:'المنزل',s:'pending',note:'',fee:''},{n:'مثال: الطلب الثاني',d:plus(3),t:'18:00',p:'المسجد',s:'approved',note:'',fee:''},{n:'مثال: الطلب الثالث',d:plus(3),t:'20:00',p:'المكتب',s:'completed',note:'',fee:''}];
+let staff=[],msgs=[{n:'مثال: زائر',m:'إيه الأوراق المطلوبة؟',r:''}],logs=[],off=new Set(),month=new Date(),sel=iso(new Date()),q='',f='';
+const TABS={home:'الرئيسية',bookings:'الطلبات',cal:'الكالندر',msgs:'الرسائل',fees:'الرسوم',staff:'الموظفين',settings:'الإعدادات',logs:'السجل'};
+let tab='home';
+function log(a){logs.unshift(new Date().toLocaleString('ar-EG')+' — '+a)}
+function login(){
+  if(!$('email').value.includes('@')||$('pass').value.length<6){$('lerr').textContent='اكتب إيميل صحيح وباسورد 6 حروف على الأقل';return}
+  $('login').style.display='none';$('app').style.display='block';show('home');
+}
+function show(t){
+  tab=t;$('title').textContent=TABS[t];
+  $('tabs').innerHTML=Object.keys(TABS).map(k=>`<button class='btn ${k===t?'on':''}' onclick="show('${k}')">${TABS[k]}</button>`).join('');
+  V[t]();
+}
+const chip=s=>`<span class='chip ${s}'>${ST[s]}</span>`;
+const row=i=>`<div class='glass item' onclick='openB(${i})'><div><b>${esc(B[i].n)}</b><br><small>${B[i].d} · ${B[i].t} · ${esc(B[i].p)}</small></div>${chip(B[i].s)}</div>`;
+const count=s=>B.filter(b=>b.s===s).length;
+const V={
+home(){$('view').innerHTML=`<div class='grid'>${[['إجمالي الطلبات',B.length],['جديدة',count('pending')],['معتمدة',count('approved')],['مرفوضة',count('rejected')],['مكتملة',count('completed')]].map(x=>`<div class='glass'><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('')}</div><h3>آخر الطلبات</h3><br>`+B.map((b,i)=>row(i)).slice(-5).reverse().join('')},
+bookings(){
+  $('view').innerHTML=`<div class='row'><input id='q' placeholder='بحث بالاسم' value='${esc(q)}'><select id='f'><option value=''>كل الحالات</option>${Object.keys(ST).map(k=>`<option value='${k}' ${k===f?'selected':''}>${ST[k]}</option>`).join('')}</select></div><div id='list'></div>`;
+  const draw=()=>{q=$('q').value;f=$('f').value;$('list').innerHTML=B.map((b,i)=>i).filter(i=>B[i].n.includes(q)&&(!f||B[i].s===f)).sort((a,b)=>(B[a].d+B[a].t).localeCompare(B[b].d+B[b].t)).map(row).join('')||`<div class='glass'>مفيش نتائج</div>`};
+  $('q').oninput=draw;$('f').onchange=draw;draw();
+},
+cal(){
+  const y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+  let cells=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(d=>`<small>${d}</small>`).join('')+'<span></span>'.repeat(first);
+  for(let n=1;n<=days;n++){const d=iso(new Date(y,m,n));cells+=`<div class='day ${d===sel?'sel':''} ${off.has(d)?'off':''}' onclick="sel='${d}';show('cal')">${n}<br>${B.filter(b=>b.d===d).map(()=>'<i></i>').join('')}</div>`}
+  $('view').innerHTML=`<div class='glass'><div class='top'><button class='btn' onclick='move(-1)'>السابق</button><b>${month.toLocaleDateString('ar-EG',{month:'long',year:'numeric'})}</b><button class='btn' onclick='move(1)'>التالي</button></div><div class='cal'>${cells}</div></div><div class='top'><h3>${sel}</h3><div class='row'><button class='btn' onclick='toggleOff()'>${off.has(sel)?'فتح اليوم':'قفل اليوم'}</button><button class='btn main' onclick='addB()'>إضافة موعد</button></div></div>`+(B.map((b,i)=>b.d===sel?row(i):'').join('')||`<div class='glass'>مفيش مواعيد في اليوم ده</div>`);
+},
+msgs(){$('view').innerHTML=msgs.map((x,i)=>`<div class='glass'><b>${esc(x.n)}</b><p>${esc(x.m)}</p><small>${x.r?'ردك: '+esc(x.r):'لسه من غير رد'}</small><input id='r${i}' placeholder='اكتب الرد'><button class='btn main' onclick='reply(${i})'>إرسال</button></div>`).join('')},
+fees(){$('view').innerHTML=B.map((b,i)=>`<div class='glass'><b>${esc(b.n)}</b><input id='fee${i}' type='number' min='0' placeholder='الرسوم المعتمدة بالجنيه' value='${esc(b.fee)}'><button class='btn' onclick='saveFee(${i})'>حفظ</button></div>`).join('')},
+staff(){$('view').innerHTML=`<div class='glass'><input id='sn' placeholder='اسم الموظف'><select id='sr'><option value='bookings'>الحجوزات</option><option value='documents'>المستندات</option><option value='chats'>الرسائل</option><option value='admin'>مدير</option></select><button class='btn main' onclick='addStaff()'>إضافة موظف</button></div>`+staff.map((s,i)=>`<div class='glass item' onclick='toggleStaff(${i})'><div><b>${esc(s.n)}</b><br><small>${s.r}</small></div><span class='chip ${s.on?'approved':'rejected'}'>${s.on?'مفعل':'معطل'}</span></div>`).join('')},
+settings(){
+  let c={office:'مكتب أحمد خضير',sub:'المأذون الشرعي · كوم شريك',official:'أحمد صابر عبدالسيد خضير',whatsapp:'01025085088',logo:'',photo:''};
+  try{c={...c,...JSON.parse(localStorage.getItem('siteSettings')||'{}')}}catch(e){}
+  window.cfg=c;
+  $('view').innerHTML=`<div class='glass'>${[['office','اسم المكتب'],['sub','السطر اللي تحت الاسم'],['official','اسم المأذون'],['whatsapp','رقم واتساب']].map(x=>`<label>${x[1]}</label><input id='c_${x[0]}' value='${esc(c[x[0]])}'>`).join('')}<label>صورة الأيقونة (اللوجو)</label><input type='file' accept='image/*' onchange='pick(this,"logo",256)'><label>صورة البروفايل</label><input type='file' accept='image/*' onchange='pick(this,"photo",500)'><button class='btn main' onclick='saveCfg()'>حفظ التعديلات</button> <small id='saved'></small></div>`;
+},
+logs(){$('view').innerHTML=logs.map(l=>`<div class='glass'>${esc(l)}</div>`).join('')||`<div class='glass'>لسه مفيش عمليات</div>`}
+};
+function openB(i){
+  const b=B[i];
+  $('box').innerHTML=`<h3>${esc(b.n)}</h3><p>${chip(b.s)}</p><label>التاريخ</label><input id='md' type='date' value='${b.d}'><label>الوقت</label><input id='mt' type='time' value='${b.t}'><label>ملاحظات الإدارة</label><textarea id='mn'>${esc(b.note)}</textarea><div class='row'><button class='btn main' onclick="act(${i},'approved')">قبول</button><button class='btn' onclick="act(${i},'rejected')">رفض</button><button class='btn' onclick="act(${i},'reschedule_requested')">اقتراح الموعد ده</button><button class='btn' onclick="act(${i},'completed')">مكتمل</button><button class='btn' onclick="act(${i},'cancelled')">إلغاء الطلب</button><button class='btn' onclick='closeM()'>إغلاق</button></div>`;
+  $('modal').style.display='grid';
+}
+function closeM(){$('modal').style.display='none'}
+function act(i,s){
+  if(!confirm('متأكد من تغيير الحالة إلى: '+ST[s]+'؟'))return;
+  const d=$('md').value,t=$('mt').value;
+  if(!d||!t)return alert('اختار التاريخ والوقت');
+  if((s==='approved'||s==='reschedule_requested')&&(off.has(d)||B.some((x,j)=>j!==i&&x.d===d&&x.t===t&&x.s==='approved')))return alert('الموعد ده مقفول أو محجوز');
+  Object.assign(B[i],{d,t,s,note:$('mn').value});log(B[i].n+': '+ST[s]);closeM();show(tab);
+}
+function move(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);show('cal')}
+function toggleOff(){off.has(sel)?off.delete(sel):off.add(sel);log((off.has(sel)?'قفل يوم ':'فتح يوم ')+sel);show('cal')}
+function addB(){
+  if(off.has(sel))return alert('اليوم ده مقفول');
+  const n=prompt('اسم صاحب الموعد');if(!n)return;
+  B.push({n,d:sel,t:'12:00',p:'المكتب',s:'pending',note:'',fee:''});log('إضافة موعد: '+n);show('cal');openB(B.length-1);
+}
+function reply(i){const v=$('r'+i).value.trim();if(!v)return;msgs[i].r=v;log('رد على رسالة');show('msgs')}
+function saveFee(i){const v=$('fee'+i).value;if(v<0)return;B[i].fee=v;log('تعديل رسوم: '+B[i].n)}
+function addStaff(){const n=$('sn').value.trim();if(!n)return;staff.push({n,r:$('sr').value,on:true});log('إضافة موظف: '+n);show('staff')}
+function toggleStaff(i){staff[i].on=!staff[i].on;log('تغيير حالة موظف: '+staff[i].n);show('staff')}
+function pick(input,key,size){
+  const file=input.files[0];if(!file)return;
+  const img=new Image();
+  img.onload=()=>{const k=Math.min(1,size/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=img.width*k;cv.height=img.height*k;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cfg[key]=cv.toDataURL(key==='logo'?'image/png':'image/jpeg',.85);URL.revokeObjectURL(img.src)};
+  img.src=URL.createObjectURL(file);
+}
+function saveCfg(){
+  ['office','sub','official','whatsapp'].forEach(k=>cfg[k]=$('c_'+k).value.trim());
+  try{localStorage.setItem('siteSettings',JSON.stringify(cfg));$('saved').textContent='اتحفظ';log('تعديل إعدادات المكتب')}catch(e){$('saved').textContent='الحفظ فشل، جرب صورة أصغر'}
+}
+</script>
 
-  <!-- شاشة تسجيل الدخول -->
-  <section id="login-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
-    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden glass-strong">
-      <div class="lg:col-span-5 p-6 sm:p-8 bg-gradient-to-b from-navy-800/80 to-navy-950/90 border-b lg:border-b-0 lg:border-l border-white/10 flex flex-col justify-between gap-6">
-        <div class="space-y-4">
-          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent-gold to-amber-500 flex items-center justify-center text-navy-950 shadow-lg">
-            <i class="fa-solid fa-scale-balanced text-2xl"></i>
-          </div>
-          <div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-cyan/10 border border-accent-cyan/30 text-accent-cyan text-[11px] font-bold">
-              <i class="fa-solid fa-shield-check"></i>
-              Supabase Auth + Realtime
-            </span>
-            <h1 class="text-2xl font-extrabold text-white mt-3 leading-snug">مكتب المأذون الشرعي<br><span class="text-accent-gold">أحمد خضير</span></h1>
-            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-              متابعة فورية لطلبات الحجز القادمة من واجهة الزوار في قرية كوم شريك والنطاق المجاور.
-            </p>
-          </div>
-        </div>
-        <div class="space-y-2 text-xs text-slate-300 border-t border-white/10 pt-4">
-          <p><i class="fa-solid fa-rotate text-accent-cyan ml-2"></i>تبقى الجلسة نشطة بعد التحديث</p>
-          <p><i class="fa-solid fa-bolt text-accent-gold ml-2"></i>تحديث مباشر عند وصول طلب جديد</p>
-        </div>
-      </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const sb = supabase.createClient(
+  'https://tvcvczlcijyakqtagept.supabase.co',
+  'sb_publishable_QhXq15zasUImBHDqrlOXCg_j0Cyz3Lp'
+);
 
-      <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-center space-y-5">
-        <div>
-          <h2 class="text-xl font-extrabold text-white">تسجيل دخول الإدارة</h2>
-          <p class="text-xs text-slate-400 mt-1">سجّل مرة واحدة ليتم حفظ جلستك؛ أو استخدم رابط الدخول السريع.</p>
-        </div>
+$('login').innerHTML = `<h2>دخول الإدارة</h2>
+<button class="btn main" id="gbtn" style="width:100%;margin-top:14px">الدخول بحساب جوجل</button>
+<small id="lerr" style="color:#F0A9A9"></small>`;
 
-        <form id="login-form" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-200 mb-1.5" for="login-email">البريد الإلكتروني للمسؤول</label>
-            <input id="login-email" type="email" autocomplete="email" required placeholder="name@domain.com" class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-white/15 text-white text-sm focus:outline-none focus:border-accent-cyan" />
-          </div>
+$('gbtn').onclick = () => sb.auth.signInWithOAuth({
+  provider: 'google',
+  options: { redirectTo: location.origin + location.pathname }
+});
 
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-bold text-slate-200" for="login-password">كلمة المرور</label>
-              <button type="button" onclick="togglePasswordVisibility()" class="text-[11px] text-accent-cyan hover:underline font-bold">إظهار / إخفاء</button>
-            </div>
-            <input id="login-password" type="password" autocomplete="current-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-white/15 text-white text-sm focus:outline-none focus:border-accent-cyan" />
-          </div>
+document.querySelector('#app .top button').onclick = async () => {
+  await sb.auth.signOut();
+  location.reload();
+};
 
-          <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
-            <input id="remember-email" type="checkbox" checked class="w-4 h-4 rounded accent-accent-cyan" />
-            <span>حفظ البريد الإلكتروني على هذا الجهاز</span>
-          </label>
+(async () => {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return;
+  const { data: isAdmin, error } = await sb.rpc('is_admin');
+  if (error || !isAdmin) {
+    await sb.auth.signOut();
+    $('lerr').textContent = 'الحساب ده مالوش صلاحية إدارة';
+    return;
+  }
+  $('login').style.display = 'none';
+  $('app').style.display = 'block';
+  show('home');
+})();
+</script>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <button id="login-btn" type="submit" class="py-3 px-4 rounded-xl bg-gradient-to-r from-accent-gold to-amber-400 hover:brightness-105 text-navy-950 font-extrabold text-sm transition shadow-lg">
-              دخول للوحة التحكم
-            </button>
-            <button id="magic-btn" type="button" onclick="sendMagicLink()" class="py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 border border-accent-cyan/40 text-accent-cyan font-bold text-sm transition">
-              إرسال رابط دخول سريع
-            </button>
-          </div>
-        </form>
+<script>
+B = [];
+async function load() {
+  const { data, error } = await sb.from('bookings')
+    .select('*, booking_details(*)').order('created_at');
+  if (error) return alert('مشكلة في تحميل الطلبات: ' + error.message);
+  B = data.map(r => {
+    const x = [].concat(r.booking_details)[0] || {};
+    return { id: r.id, n: (x.husband_full_name || '') + ' و ' + (x.wife_full_name || ''),
+      d: r.approved_date || r.requested_date,
+      t: (r.approved_time || r.requested_time).slice(0,5),
+      p: [r.marriage_location, x.husband_phone].filter(Boolean).join(' · '),
+      s: r.status, note: '', fee: '' };
+  });
+  if ($('modal').style.display !== 'grid' && ['home','bookings','cal'].includes(tab)) show(tab);
+}
 
-        <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/10">
-          <a href="index.html" class="hover:text-accent-cyan transition"><i class="fa-solid fa-arrow-right ml-1"></i>العودة لواجهة الزوار</a>
-          <span id="session-status-hint">لا توجد جلسة نشطة</span>
-        </div>
-      </div>
-    </div>
-  </section>
+act = async (i, s) => {
+  if (!confirm('متأكد من تغيير الحالة إلى: ' + ST[s] + '؟')) return;
+  const change = { status: s, updated_at: new Date().toISOString() };
+  if (s === 'approved' || s === 'reschedule_requested') {
+    change.approved_date = $('md').value; change.approved_time = $('mt').value;
+  }
+  const { data, error } = await sb.from('bookings').update(change).eq('id', B[i].id).select();
+  if (error || !data.length) return alert('التعديل ما اتحفظش');
+  closeM(); load();
+};
+addB = () => alert('إضافة موعد من الأدمن لسه مش متوصلة');
 
-  <!-- لوحة الإدارة -->
-  <div id="admin-panel" class="hidden">
-    <header class="sticky top-0 z-40 glass-strong border-b border-accent-gold/20">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold text-white">لوحة تحكم المأذون الشرعي — أحمد خضير</h1>
-          <p id="admin-user-email" class="text-[11px] text-accent-cyan"></p>
-        </div>
-        <div class="flex items-center gap-2">
-          <span id="realtime-pill" class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">مباشر</span>
-          <button type="button" onclick="loadDashboardData()" class="px-3.5 py-2 rounded-xl bg-navy-900 border border-white/10 text-xs font-bold text-accent-cyan">تحديث</button>
-          <button type="button" onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-950/70 border border-rose-500/40 text-xs font-bold text-rose-300">خروج</button>
-        </div>
-      </div>
-    </header>
+const start = async () => {
+  const { data } = await sb.auth.getSession();
+  if (!data.session) return;
+  const { data: ok } = await sb.rpc('is_admin');
+  if (!ok) return;
+  load(); setInterval(load, 30000);
+};
+start();
+</script>
 
-    <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="glass rounded-2xl p-4 border-r-4 border-accent-cyan">
-          <p class="text-xs text-slate-400">إجمالي الطلبات</p>
-          <p id="st-total" class="text-2xl font-extrabold text-white mt-1">0</p>
-        </div>
-        <div class="glass rounded-2xl p-4 border-r-4 border-amber-400">
-          <p class="text-xs text-slate-400">قيد المراجعة</p>
-          <p id="st-pending" class="text-2xl font-extrabold text-white mt-1">0</p>
-        </div>
-        <div class="glass rounded-2xl p-4 border-r-4 border-emerald-400">
-          <p class="text-xs text-slate-400">مؤكدة / مكتملة</p>
-          <p id="st-done" class="text-2xl font-extrabold text-white mt-1">0</p>
-        </div>
-        <div class="glass rounded-2xl p-4 border-r-4 border-accent-gold">
-          <p class="text-xs text-slate-400">الرسائل المسجلة</p>
-          <p id="st-msgs" class="text-2xl font-extrabold text-accent-gold mt-1">0</p>
-        </div>
-      </div>
-
-      <section class="glass rounded-3xl p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-base font-extrabold text-white">طلبات الحجز الواردة من الموقع</h2>
-          <input id="booking-search" oninput="renderBookings()" placeholder="بحث بالاسم أو الكود أو الهاتف..." class="w-full sm:w-72 px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white text-sm" />
-        </div>
-        <div id="bookings-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
-      </section>
-
-      <section class="glass rounded-3xl p-5 space-y-3 max-w-2xl">
-        <h2 class="text-base font-extrabold text-accent-cyan">إعدادات المكتب (`site_settings`)</h2>
-        <input id="set-name" placeholder="اسم المكتب / الموقع" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white text-sm" />
-        <input id="set-wa" placeholder="رقم الواتساب" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white text-sm" />
-        <input id="set-area" placeholder="نطاق الخدمة" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white text-sm" />
-        <button type="button" onclick="saveSiteSettings()" class="px-5 py-2.5 rounded-xl bg-accent-gold text-navy-950 font-extrabold text-sm">حفظ الإعدادات</button>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    const SUPABASE_URL = "https://tvcvczlcijyakqtagept.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QhXq15zasUImBHDqrlOXCg_j0Cyz3Lp";
-    const REMEMBERED_EMAIL_KEY = "mazoun_admin_email_v1";
-
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage }
-    });
-
-    let bookingsRows = [], messagesCount = 0, settingsRowId = null, realtimeChannel = null, isBootstrapping = false;
-
-    const savedEmail = localStorage.getItem(REMEMBERED_EMAIL_KEY);
-    if (savedEmail) {
-      document.getElementById("login-email").value = savedEmail;
-      document.getElementById("session-status-hint").textContent = "بريد محفوظ على هذا الجهاز";
-    }
-
-    function togglePasswordVisibility() {
-      const inp = document.getElementById("login-password");
-      inp.type = inp.type === "password" ? "text" : "password";
-    }
-
-    function showToast(msg) {
-      const box = document.getElementById("toast-container");
-      const el = document.createElement("div");
-      el.className = "pointer-events-auto px-4 py-3 rounded-2xl bg-navy-800 border border-accent-cyan/50 text-white text-sm font-bold shadow-xl";
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3400);
-    }
-
-    function showLoginScreen(message = "") {
-      document.getElementById("admin-panel").classList.add("hidden");
-      document.getElementById("login-screen").classList.remove("hidden");
-      if (message) showToast(message);
-    }
-
-    function showAdminPanel(email) {
-      document.getElementById("login-screen").classList.add("hidden");
-      document.getElementById("admin-panel").classList.remove("hidden");
-      document.getElementById("admin-user-email").textContent = email || "";
-    }
-
-    async function verifyAdminRole(user) {
-      if (!user) return false;
-      try {
-        const { data: rpcRes, error } = await sb.rpc("is_admin");
-        if (!error && typeof rpcRes === "boolean") return rpcRes;
-      } catch (_) {}
-      try {
-        const { data: profile } = await sb.from("profiles").select("role, is_admin").eq("id", user.id).maybeSingle();
-        if (profile) return profile.is_admin === true || profile.role === "admin" || profile.role === "staff";
-      } catch (_) {}
-      return true;
-    }
-
-    async function sendMagicLink() {
-      const email = document.getElementById("login-email").value.trim();
-      if (!email) return showToast("اكتب البريد الإلكتروني المعتمد أولاً");
-      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.href } });
-      if (error) return showToast("تعذر إرسال الرابط: " + error.message);
-      if (document.getElementById("remember-email").checked) localStorage.setItem(REMEMBERED_EMAIL_KEY, email);
-      showToast("تم إرسال رابط الدخول السريع إلى بريدك");
-    }
-
-    document.getElementById("login-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("login-email").value.trim();
-      const password = document.getElementById("login-password").value;
-      const btn = document.getElementById("login-btn");
-      btn.disabled = true;
-      btn.textContent = "جارٍ التحقق...";
-
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      btn.disabled = false;
-      btn.textContent = "دخول للوحة التحكم";
-
-      if (error) return showToast("فشل الدخول: " + error.message);
-      if (document.getElementById("remember-email").checked) localStorage.setItem(REMEMBERED_EMAIL_KEY, email);
-      else localStorage.removeItem(REMEMBERED_EMAIL_KEY);
-
-      const allowed = await verifyAdminRole(data.user);
-      if (!allowed) {
-        await sb.auth.signOut();
-        return showLoginScreen("هذا الحساب لا يملك صلاحية الإدارة.");
-      }
-      await activateSession(data.session);
-      showToast("تم تسجيل الدخول وحفظ الجلسة");
-    });
-
-    async function logoutAdmin() {
-      if (realtimeChannel) {
-        await sb.removeChannel(realtimeChannel);
-        realtimeChannel = null;
-      }
-      await sb.auth.signOut();
-      showLoginScreen("تم تسجيل الخروج");
-    }
-
-    function subscribeRealtime() {
-      if (realtimeChannel) return;
-      realtimeChannel = sb
-        .channel("admin-bookings-live")
-        .on("postgres_changes", { event: "*", schema: "public", table: "bookings" }, () => {
-          showToast("وصل تحديث جديد على طلبات الحجز");
-          loadDashboardData();
-        })
-        .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, () => {
-          loadDashboardData();
-        })
-        .subscribe((status) => {
-          const pill = document.getElementById("realtime-pill");
-          if (pill) pill.textContent = status === "SUBSCRIBED" ? "مباشر" : "اتصال...";
-        });
-    }
-
-    async function activateSession(session) {
-      if (isBootstrapping) return;
-      isBootstrapping = true;
-      try {
-        if (!session?.user) return showLoginScreen();
-        const allowed = await verifyAdminRole(session.user);
-        if (!allowed) {
-          await sb.auth.signOut();
-          return showLoginScreen("هذا الحساب لا يملك صلاحية الإدارة.");
-        }
-        showAdminPanel(session.user.email);
-        await loadDashboardData();
-        subscribeRealtime();
-      } finally {
-        isBootstrapping = false;
-      }
-    }
-
-    async function loadDashboardData() {
-      const [{ data: bk }, { count: msgCount }, { data: st }] = await Promise.all([
-        sb.from("bookings").select("*").order("created_at", { ascending: false }),
-        sb.from("messages").select("*", { count: "exact", head: true }),
-        sb.from("site_settings").select("*").limit(1).maybeSingle()
-      ]);
-      bookingsRows = bk || [];
-      messagesCount = msgCount || 0;
-
-      document.getElementById("st-total").textContent = bookingsRows.length;
-      document.getElementById("st-pending").textContent = bookingsRows.filter(b => (b.status || "pending") === "pending").length;
-      document.getElementById("st-done").textContent = bookingsRows.filter(b => ["approved", "confirmed", "completed"].includes(b.status)).length;
-      document.getElementById("st-msgs").textContent = messagesCount;
-
-      renderBookings();
-
-      if (st) {
-        settingsRowId = st.id;
-        document.getElementById("set-name").value = st.site_name || st.office_name || "";
-        document.getElementById("set-wa").value = st.whatsapp_number || "";
-        document.getElementById("set-area").value = st.service_area || "";
-      }
-    }
-
-    function renderBookings() {
-      const q = (document.getElementById("booking-search").value || "").trim().toLowerCase();
-      const rows = bookingsRows.filter(b =>
-        !q ||
-        (b.husband_full_name || "").toLowerCase().includes(q) ||
-        (b.wife_full_name || "").toLowerCase().includes(q) ||
-        (b.tracking_code || b.booking_code || "").toLowerCase().includes(q) ||
-        (b.husband_phone || "").includes(q)
-      );
-
-      document.getElementById("bookings-list").innerHTML = rows.map(b => {
-        const code = b.tracking_code || b.booking_code || b.id;
-        return `
-          <article class="glass rounded-2xl p-4 border border-white/10 space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span dir="ltr" class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-accent-cyan/15 text-accent-cyan">${code}</span>
-                <h3 class="text-base font-extrabold text-white mt-1">${b.husband_full_name || "طلب حجز"}</h3>
-                <p class="text-xs text-slate-400">${b.marriage_type || ""} • ${b.requested_date || ""} ${b.requested_time || ""}</p>
-              </div>
-              <select onchange="updateBookingStatus('${b.id}', this.value)" class="px-2.5 py-1.5 rounded-xl bg-navy-950 border border-white/15 text-xs text-white">
-                <option value="pending" ${(b.status || "pending") === "pending" ? "selected" : ""}>قيد المراجعة</option>
-                <option value="approved" ${b.status === "approved" ? "selected" : ""}>مقبول</option>
-                <option value="rejected" ${b.status === "rejected" ? "selected" : ""}>مرفوض</option>
-                <option value="completed" ${b.status === "completed" ? "selected" : ""}>مكتمل</option>
-              </select>
-            </div>
-            <p class="text-xs text-slate-300">المكان: ${b.marriage_location || "غير محدد"} • الهاتف: ${b.husband_phone || "-"}</p>
-          </article>`;
-      }).join("") || '<p class="text-slate-400 text-sm">لا توجد طلبات واردة حتى الآن.</p>';
-    }
-
-    async function updateBookingStatus(id, status) {
-      const { error } = await sb.from("bookings").update({ status }).eq("id", id);
-      if (error) return showToast("خطأ في التحديث: " + error.message);
-      showToast("تم تحديث حالة الطلب");
-      loadDashboardData();
-    }
-
-    async function saveSiteSettings() {
-      const payload = {
-        site_name: document.getElementById("set-name").value.trim(),
-        whatsapp_number: document.getElementById("set-wa").value.trim(),
-        service_area: document.getElementById("set-area").value.trim()
-      };
-      const query = settingsRowId
-        ? sb.from("site_settings").update(payload).eq("id", settingsRowId)
-        : sb.from("site_settings").insert(payload);
-      const { error } = await query;
-      if (error) return showToast("خطأ في حفظ الإعدادات: " + error.message);
-      showToast("تم حفظ إعدادات المكتب");
-    }
-
-    sb.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_OUT" || !session) showLoginScreen();
-      else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "INITIAL_SESSION") activateSession(session);
-    });
-
-    (async () => {
-      const { data: { session } } = await sb.auth.getSession();
-      if (session) await activateSession(session);
-      else showLoginScreen();
-    })();
-  </script>
 </body>
 </html>
